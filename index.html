@@ -102,7 +102,7 @@
 
     /* Home: intro, phone, app list */
     .landing { padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + clamp(40px, 7vw, 88px)); padding-bottom: clamp(72px, 10vw, 128px); }
-    .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); grid-template-areas: "intro device" "apps device"; column-gap: clamp(32px, 6vw, 96px); }
+    .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); grid-template-areas: "intro device" "apps device" "xp device"; column-gap: clamp(32px, 6vw, 96px); }
     .intro { grid-area: intro; padding-bottom: clamp(56px, 8vw, 96px); }
     .status { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
     .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 22%, transparent); }
@@ -316,6 +316,19 @@
     .now-more { justify-self: start; font-size: 15px; color: var(--accent); font-weight: 600; min-height: 32px; }
 
     /* Sections */
+    /* Experiment: Experience sits beside the sticky phone, and the page takes the open app's colour */
+    @property --accent { syntax: "<color>"; inherits: true; initial-value: #0A84FF; }
+    :root { transition: --accent .7s var(--ease); }
+    .xp-col { grid-area: xp; margin-top: clamp(72px, 10vw, 128px); padding-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--sep); }
+    @media (min-width: 961px) { .xp-col .job { grid-template-columns: 132px 1fr; gap: 8px 28px; } }
+    .job-apps { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+    .job-apps button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 5px; border-radius: 999px; background: var(--elev); box-shadow: inset 0 0 0 1px var(--sep); color: var(--text); font: 500 14px/1 var(--font); }
+    .job-apps button:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+    .job-apps button i { width: 20px; height: 20px; border-radius: 6px; background: var(--c); }
+    .tint-glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease);
+      background: radial-gradient(55% 45% at 78% 18%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%), radial-gradient(40% 35% at 10% 90%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%); }
+    html.app-open .tint-glow { opacity: 1; }
+    main, footer { position: relative; z-index: 1; }
     .section { padding-block: clamp(72px, 10vw, 128px); border-top: 1px solid var(--sep); }
     .sec-head { margin-bottom: clamp(32px, 5vw, 56px); }
 
@@ -395,7 +408,131 @@
     .x-dots { display: flex; justify-content: center; gap: 4px; } .x-dots i { width: 5px; height: 5px; border-radius: 50%; background: #D3D5DA; } .x-dots i.on { background: var(--c); }
 
     /* Sakan */
-    .x-sakan { background: #fff; color: #17181C; --c: #E3242B; }
+    .x-sakan { background: #F4F4F6; color: #16171B; --c: #D71A20; }
+    .x-sakan.page-root > *, .x-sakan.x-d > * { flex-shrink: 0; }
+    .x-sakan [data-tab], .x-sakan [data-go], .x-sakan [data-sheet], .x-sakan [data-back], .app-sheet [data-go] { cursor: pointer; }
+    .x-sakan.page-root:not(.tab-search):not(.tab-requests):not(.tab-menu) { background: linear-gradient(#FBECEC, #F4F4F6 150px); }
+    .sk2-logo { height: 24px; width: auto !important; }
+    .sk2-hbtns { display: flex; gap: 5px; }
+    .sk2-hbtns > i { height: 28px; min-width: 28px; padding: 0 6px; border-radius: 999px; background: #fff; display: flex; align-items: center; justify-content: center; gap: 3px; font-style: normal; font-weight: 700; font-size: 10px; box-shadow: 0 2px 8px -4px rgba(0,0,0,.2); }
+    .sk2-hbtns .x-ic { width: 14px; height: 14px; } .sk2-ai { color: var(--c); background: #FCE3E3 !important; }
+    .sk2-cc img { width: 16px !important; height: 16px; border-radius: 50%; }
+    .sk2-seg { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; margin-top: 8px; border-radius: 12px; background: #ECECEF; }
+    .sk2-seg span { padding: 6px 0; text-align: center; border-radius: 9px; color: #444; font-size: 11px; }
+    .sk2-seg .on { background: #fff; color: #16171B; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .sk2-search { padding: 10px 12px; }
+    .sk2-ttl2 b { display: block; font-size: 14px; font-weight: 700; } .sk2-ttl2 small { color: #6B7079; font-size: 9.5px; }
+    .sk2-svcs { display: grid; grid-auto-flow: column; grid-auto-columns: 23%; gap: 7px; overflow: hidden; margin-inline-end: -12px; }
+    .sk2-svcs span { display: grid; justify-items: center; gap: 5px; text-align: center; font-size: 9px; line-height: 1.2; }
+    .sk2-svcs i { width: 100%; aspect-ratio: 1; border-radius: 14px; background: #fff; color: var(--c); display: grid; place-items: center; }
+    .sk2-svcs i .x-ic { width: 24px; height: 24px; stroke-width: 1.6; }
+    .sk2-dots { display: flex; justify-content: center; gap: 3px; } .sk2-dots i { width: 4px; height: 4px; border-radius: 2px; background: #CFD2D6; } .sk2-dots i.on { width: 14px; background: var(--c); }
+    .sk2-hd b { font-size: 14px !important; font-weight: 700 !important; }
+    .sk2-va { padding: 3px 8px; border-radius: 999px; background: #FCE3E3; color: var(--c); font-size: 9.5px !important; font-weight: 600; }
+    .sk2-partners { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .sk2-partners img { aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px -2px rgba(0,0,0,.15); }
+    .sk2-row { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 8px; overflow: hidden; margin-inline-end: -12px; }
+    .sk2-skel { height: 200px; border-radius: 16px; background: #E9E9EC; }
+    .sk2-card { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px -6px rgba(0,0,0,.2); min-width: 0; }
+    .sk2-card-img { position: relative; } .sk2-card-img img { height: 104px; }
+    .sk2-ibtns { position: absolute; top: 7px; right: 7px; display: flex; gap: 5px; }
+    .sk2-ibtns i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; color: #16171B; }
+    .sk2-ibtns .x-ic { width: 13px; height: 13px; }
+    .sk2-ibtns-in { position: static; } .sk2-ibtns-in i { background: #F4F4F6; }
+    .sk2-card-b { display: grid; gap: 3px; padding: 8px 10px 10px; }
+    .sk2-card-b > b { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sk2-card-b > small, .sk2-rq > small { display: flex; align-items: center; gap: 3px; color: #555B66; font-size: 9.5px; }
+    .sk2-card-b > small .x-ic, .sk2-rq > small .x-ic { width: 11px; height: 11px; }
+    .sk2-specs { display: flex; gap: 10px; color: #444; font-size: 10px; } .sk2-specs span { display: flex; align-items: center; gap: 3px; } .sk2-specs .x-ic { width: 12px; height: 12px; }
+    .sk2-price { display: flex; justify-content: space-between; align-items: center; margin-top: 3px; padding-top: 6px; border-top: 1px solid #EEEEF0; }
+    .sk2-price b { font-size: 13px; font-weight: 700; } .sk2-price i { color: #6B7079; font-size: 9.5px; font-style: normal; } .sk2-price small { display: block; color: #9AA0A8; font-size: 8.5px; }
+    .sk2-sar { font-style: normal; font-size: .62em; font-weight: 700; margin-left: 2px; letter-spacing: .02em; }
+    .sk2-cta { display: flex; gap: 5px; } .sk2-cta i, .sk2-dbar > i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; }
+    .sk2-cta .x-ic, .sk2-dbar > i .x-ic { width: 14px; height: 14px; }
+    i.wa { background: #E3F7EA; color: #25A55F; } i.call { background: #FCE3E3; color: var(--c); }
+    .sk2-cities { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .sk2-cities img { height: 78px; border-radius: 14px; }
+    .sk2-box { display: grid; gap: 6px; padding: 12px; border-radius: 16px; background: #fff; }
+    .sk2-box > b { font-size: 12.5px; font-weight: 600; } .sk2-box > small { color: #6B7079; font-size: 9.5px; line-height: 1.45; }
+    .x-btn.sk2-btn { display: flex; justify-content: center; align-items: center; gap: 6px; border-radius: 999px; height: 36px; }
+    .sk2-iam { font-size: 13px; font-weight: 600; margin-top: 4px; }
+    .sk2-chips { display: flex; gap: 6px; overflow: hidden; margin-inline-end: -12px; }
+    .sk2-chips span { flex: none; display: flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; background: #fff; border: 1px solid #E6E6E9; font-size: 10px; white-space: nowrap; }
+    .sk2-chips .on { background: #16171B; color: #fff; border-color: #16171B; } .sk2-chips .x-ic { width: 13px; height: 13px; }
+    .sk2-owner img { height: 120px; border-radius: 12px; }
+    .sk2-owner ul { margin: 0; padding-left: 16px; color: #6B7079; font-size: 9.5px; line-height: 1.5; }
+    .sk2-owner { margin-bottom: 10px; }
+    .x-nav.sk2-nav { margin: auto 0 8px !important; left: auto; right: auto; height: 54px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.95); box-shadow: 0 4px 18px -6px rgba(0,0,0,.25); }
+    .sk2-nav > span { font-size: 8.5px; padding: 4px 0; border-radius: 999px; width: 100%; }
+    .sk2-nav > span.on { background: #EFEFF1; color: var(--c); }
+    .sk2-req i { width: 19px; height: 19px; border-radius: 5px; background: #3B82F6; color: #fff; display: grid; place-items: center; } .sk2-req i .x-ic { width: 13px; height: 13px; stroke-width: 2.6; }
+    .sk2-ttl b, .sk2-big { font-size: 19px; font-weight: 700; }
+    .sk2-circ { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px -4px rgba(0,0,0,.2); }
+    .sk2-chips2 span { background: #fff; } .sk2-chips2 .x-ic { width: 11px; height: 11px; }
+    .sk2-found { font-size: 10.5px; color: #6B7079; } .sk2-found b { color: #16171B; } .sk2-red { color: var(--c); font-size: 10.5px; font-weight: 600; }
+    .sk2-list { display: grid; gap: 10px; padding-bottom: 6px; }
+    .sk2-list .sk2-card-img img { height: 128px; }
+    .sk2-float { position: sticky; bottom: 70px; align-self: center; display: flex; align-items: center; gap: 10px; padding: 8px 14px; margin: -50px 0 6px; border-radius: 999px; background: #1E1F23; color: #fff; font-size: 10.5px; font-weight: 600; z-index: 3; }
+    .sk2-float span { display: flex; align-items: center; gap: 5px; } .sk2-float i { width: 1px; height: 14px; background: rgba(255,255,255,.3); } .sk2-float .x-ic { width: 14px; height: 14px; }
+    .sk2-float1 { background: #fff; color: #16171B; box-shadow: 0 3px 12px -4px rgba(0,0,0,.25); }
+    .sk2-rqf { justify-content: flex-start; } .sk2-rqf .sk2-red { margin-left: auto; }
+    .sk2-pill { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; background: #fff; border: 1px solid #E6E6E9; font-size: 10px; } .sk2-pill .x-ic { width: 11px; height: 11px; }
+    .sk2-rq { display: grid; gap: 4px; padding: 11px; border-radius: 16px; background: #fff; }
+    .sk2-rq > .x-row b { font-size: 11.5px; font-weight: 600; line-height: 1.3; }
+    .sk2-ref { color: #8A8F98; font-size: 9px; } .sk2-lt { color: #6B7079; font-style: normal; font-weight: 500; }
+    .sk2-menu { display: grid; padding: 0 12px; border-radius: 16px; background: #fff; }
+    .sk2-menu > span { display: flex; align-items: center; gap: 9px; padding: 10px 0; font-size: 11px; }
+    .sk2-menu > span + span { border-top: 1px solid #EEEEF0; }
+    .sk2-menu em { margin-left: auto; display: flex; align-items: center; gap: 4px; color: #555B66; font-style: normal; } .sk2-menu em .x-ic { width: 12px; height: 12px; color: #9AA0A8; }
+    .sk2-ver em { font-size: 11px; }
+    img.sk2-flag { width: 20px !important; height: 20px; border-radius: 50%; flex: none; }
+    .sk2-sec { color: #6B7079; font-size: 10px; margin-top: 4px; }
+    .app-sheet.x-sakan .app-sheet-card { background: #fff; gap: 7px; }
+    .sk2-x { justify-self: end; width: 30px; height: 30px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px -3px rgba(0,0,0,.25); }
+    .sk2-opt { display: grid; grid-template-columns: 24px 1fr 14px; gap: 9px; align-items: center; padding: 11px 12px; border-radius: 14px; background: #F4F4F6; text-align: left; font-size: 12px; font-weight: 500; }
+    .sk2-opt i { color: var(--c); } .sk2-opt > .x-ic { width: 13px; height: 13px; color: #9AA0A8; }
+    .x-sakan.x-d { background: #F4F4F6; }
+    .x-sakan.x-d:not([class*="pg-"]) { padding-top: 0; }
+    .x-sakan.x-d:not([class*="pg-"]) .navbar { position: absolute; top: calc(var(--w) * .145); left: 12px; z-index: 3; min-height: 0; }
+    .x-sakan.x-d:not([class*="pg-"]) .nav-back { padding: 5px 10px 5px 6px; border-radius: 999px; background: rgba(255,255,255,.9); }
+    .sk2-hero { position: relative; margin: 0 -12px; height: 270px; }
+    .sk2-hero img { height: 100%; }
+    .sk2-hero-btns { top: calc(var(--w) * .145); right: 12px; } .sk2-hero-btns i { width: 30px; height: 30px; }
+    .sk2-photos { position: absolute; left: 12px; bottom: 30px; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.85); border: 1px solid #fff; font-size: 10px; } .sk2-photos .x-ic { width: 13px; height: 13px; }
+    .sk2-dsheet { position: relative; display: grid; gap: 7px; margin: -20px -12px 0; padding: 12px 12px 0; border-radius: 20px 20px 0 0; background: #fff; }
+    .sk2-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .sk2-thumbs span { border-radius: 10px; overflow: hidden; aspect-ratio: 1; border: 2px solid transparent; } .sk2-thumbs .on { border-color: var(--c); } .sk2-thumbs img { height: 100%; }
+    .sk2-dprice b { font-size: 20px; font-weight: 700; } .sk2-dprice i { color: #6B7079; font-style: normal; font-size: 10px; }
+    .sk2-tag { padding: 4px 10px; border-radius: 999px; background: #FCE3E3; color: var(--c); font-size: 10px; font-weight: 600; }
+    .sk2-feat { justify-self: start; padding: 4px 10px; border-radius: 999px; background: #FFF1E3; color: #B45309; font-size: 10px; font-weight: 600; }
+    .sk2-dt { font-size: 12.5px; font-weight: 700; line-height: 1.35; padding-top: 7px; border-top: 1px solid #EEEEF0; }
+    .sk2-meta { color: #6B7079; font-size: 9.5px; justify-content: flex-start; } .sk2-meta span { display: flex; align-items: center; gap: 3px; } .sk2-meta .x-ic { width: 12px; height: 12px; }
+    .sk2-mi { margin-left: auto; gap: 6px !important; color: #9AA0A8; }
+    .sk2-dh { font-size: 12px; font-weight: 700; margin-top: 4px; }
+    .sk2-brk { display: grid; gap: 8px; padding: 11px; border-radius: 16px; background: #F7F3FB; }
+    .sk2-brk > div { display: grid; grid-template-columns: 30px 1fr 40px; gap: 8px; align-items: center; }
+    .sk2-brk i { width: 30px; height: 30px; color: #834C9F; display: grid; place-items: center; } .sk2-brk b { display: block; color: #834C9F; font-size: 11px; } .sk2-brk small { color: #9A7AAD; font-size: 9px; }
+    .sk2-brk em { height: 8px; border-radius: 4px; background: #C9B2D8; filter: blur(2px); }
+    .sk2-brkbtn { display: grid; place-items: center; height: 32px; border-radius: 999px; background: #834C9F; color: #fff; font-weight: 600; font-size: 10.5px; }
+    .sk2-tbl { display: grid; padding: 0 12px; border-radius: 16px; background: #fff; border: 1px solid #EEEEF0; }
+    .sk2-tbl span { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 0; color: #6B7079; font-size: 10px; } .sk2-tbl span + span { border-top: 1px solid #EEEEF0; }
+    .sk2-tbl b { color: #16171B; font-weight: 500; } .sk2-tbl .sk2-more { display: block; text-align: center; color: var(--c); font-weight: 600; }
+    .sk2-dbar { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 34px 34px 34px; gap: 7px; align-items: center; margin: 6px -12px 0; padding: 8px 12px 24px; background: #fff; box-shadow: 0 -4px 14px -8px rgba(0,0,0,.2); }
+    .sk2-dbar > i { width: 34px; height: 34px; } .sk2-dbar i.more { background: #F4F4F6; }
+    .sk2-skip { position: absolute; top: calc(var(--w) * .145); right: 12px; padding: 5px 10px; border-radius: 999px; background: #FCE3E3; color: var(--c); font-weight: 700; font-size: 10px; z-index: 3; }
+    .sk2-lang { position: absolute; top: calc(var(--w) * .145); right: 12px; display: flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; background: #fff; box-shadow: 0 2px 8px -4px rgba(0,0,0,.2); font-family: "Plex Arabic", var(--font); z-index: 3; } .sk2-lang .x-ic { width: 15px; height: 15px; }
+    .sk2-lt1 { text-align: center; font-size: 16px; font-weight: 700; margin-top: 26px; } .sk2-lt2 { text-align: center; color: #6B7079; font-size: 10.5px; line-height: 1.4; }
+    .sk2-mob { margin-top: 8px; } .sk2-mob small { color: #6B7079; }
+    .sk2-mobin { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; background: #F4F4F6; color: #9AA0A8; } .sk2-mobin i { width: 1px; height: 18px; background: #D6D8DC; }
+    .sk2-or { text-align: center; color: #9AA0A8; font-size: 10px; }
+    .sk2-alt { display: grid; grid-template-columns: 50px 1fr 20px; align-items: center; padding: 8px 12px; border-radius: 999px; background: #fff; border: 1px solid #E2E3E6; font-weight: 500; font-size: 11px; text-align: center; }
+    .sk2-alt img { width: 42px; height: 22px; object-fit: contain; } .sk2-alt i { color: var(--c); display: grid; place-items: start; }
+    .sk2-bottom { margin-top: auto; flex: none; }
+    .pg-login .sk2-bottom { margin-bottom: 24px; }
+    .sk2-cl { display: grid; border-radius: 16px; overflow: hidden; background: #fff; }
+    .sk2-cl span { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: 11.5px; } .sk2-cl span + span { border-top: 1px solid #EEEEF0; }
+    .sk2-cl span.on { background: #FCEAEA; font-weight: 600; }
+    .sk2-cl i { margin-left: auto; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #CFD2D6; } .sk2-cl .on i { border: 4px solid #fff; background: var(--c); box-shadow: 0 0 0 1.5px var(--c); }
+    .sk2-skipc { text-align: center; color: #6B7079; font-size: 11px; margin-bottom: 20px; }
     .sk-top { display: flex; align-items: center; justify-content: space-between; }
     .sk-logo { font: 800 22px/1 "Plex Arabic", sans-serif; color: var(--c); letter-spacing: -.02em; }
     .sk-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -409,7 +546,7 @@
     .sk-card small { color: #8A8F98; font-size: 9px; }
     .sk-price { color: var(--c); font-weight: 800; font-size: 12px; }
     .sk-price em { font-style: normal; color: #8A8F98; font-weight: 500; font-size: 9px; }
-    .x-sakan .x-nav { grid-template-columns: 1.6fr repeat(4, 1fr); }
+
     .sk-home { display: flex !important; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px; background: #111; color: #fff; font-size: 10px; font-weight: 600; }
     .sk-home svg { width: 14px; height: 14px; }
 
@@ -437,25 +574,177 @@
     .zh-cal { width: 36px; height: 36px; border-radius: 50%; background: #EAF6E5; color: var(--c); display: grid; place-items: center; }
 
     /* City Guide */
-    .x-city-guide { background: linear-gradient(#EAF6F6, #F8FAFA 22%); color: #17181C; --c: #0F5C4E; }
-    .cg-top b { font-size: 16px; font-weight: 700; }
-    .cg-bell { position: relative; } .cg-bell em { position: absolute; top: -4px; right: -5px; min-width: 13px; height: 13px; border-radius: 7px; background: #E5484D; color: #fff; font: 700 8px/13px var(--font); text-align: center; font-style: normal; }
-    .cg-banner { border-radius: 14px; aspect-ratio: 652 / 258; }
-    .cg-cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 6px; }
-    .cg-cats span { display: grid; justify-items: center; gap: 4px; font-size: 9px; text-align: center; line-height: 1.2; }
-    .cg-cats img { width: 100%; aspect-ratio: 100 / 92; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px -4px rgba(0,0,0,.15); }
-    .cg-cards { display: grid; grid-template-columns: 1fr 44%; gap: 8px; }
-    .cg-card { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px -4px rgba(0,0,0,.15); min-width: 0; }
-    .cg-card img { height: 78px; }
-    .cg-card div { padding: 6px 8px 8px; display: grid; gap: 2px; }
-    .cg-card b { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cg-card small { color: #8A8F98; font-size: 8.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .x-city-guide { background: #F1F2F4; color: #16171B; --c: #F26412; }
+    .cg-hi small { color: #7A7F88; font-size: 11px; font-weight: 600; }
+    .cg-rbtns { display: flex; gap: 6px; }
+    .cg-rbtns i { width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px -4px rgba(0,0,0,.18); }
+    .cg-title { font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; margin-top: -4px; }
+    .cg-search { padding: 4px 4px 4px 12px; }
+    .cg-filter { width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; }
+    .cg-chips { display: flex; gap: 6px; overflow: hidden; margin-inline-end: -12px; }
+    .cg-chips span { flex: none; display: flex; align-items: center; gap: 5px; padding: 4px 11px 4px 4px; border-radius: 999px; background: #fff; font-weight: 600; font-size: 10px; }
+    .cg-chips img { width: 22px; height: 22px; border-radius: 50%; }
+    .cg-chips .on { background: #17181C; color: #fff; padding-left: 10px; }
+    .cg-sell { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; padding: 9px; border-radius: 14px; background: #FFF1E8; border: 1px solid #FBC9A8; }
+    .cg-sell > i { width: 34px; height: 34px; border-radius: 10px; background: var(--c); color: #fff; display: grid; place-items: center; }
+    .cg-sell b { display: block; color: var(--c); font-size: 12px; } .cg-sell small { display: block; color: #6B7079; font-size: 8.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cg-sell span { min-width: 0; }
+    .cg-sell em { display: flex; align-items: center; gap: 2px; padding: 5px 9px; border-radius: 999px; background: #fff; color: var(--c); font: 700 9.5px/1 var(--font); font-style: normal; }
+    .cg-sell em .x-ic { width: 11px; height: 11px; }
+    .cg-rec { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; padding: 9px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px -5px rgba(0,0,0,.15); }
+    .cg-rec-img { position: relative; display: grid; place-items: center; }
+    .cg-rec-img img { width: 100%; height: 62px; object-fit: contain; }
+    .cg-views { position: absolute; top: -2px; right: 0; display: flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 999px; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.14); font-size: 8.5px; font-weight: 700; }
+    .cg-views .x-ic { width: 10px; height: 10px; color: var(--c); }
+    .cg-rec-side { display: grid; gap: 4px; }
+    .cg-stats { display: grid; grid-template-columns: 1fr 1fr; padding: 5px 7px; border-radius: 10px; background: var(--c); color: #fff; }
+    .cg-stats span { display: grid; } .cg-stats span + span { padding-left: 6px; border-left: 1px solid rgba(255,255,255,.35); }
+    .cg-stats small { font-size: 7.5px; opacity: .85; } .cg-stats b { font-size: 13px; font-weight: 800; } .cg-stats em { font-size: 8px; font-style: normal; margin-left: 1px; }
+    .cg-map { width: 100%; height: 24px; border-radius: 7px; }
+    .cg-rec-txt { grid-column: 1 / -1; padding-right: 30px; min-width: 0; }
+    .cg-rec-txt b { display: block; font-size: 12px; } .cg-rec-txt small { display: block; color: #7A7F88; font-size: 8.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cg-go { position: absolute; right: 9px; bottom: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; }
+    .cg-go .x-ic { width: 13px; height: 13px; }
+    .cg-own { display: grid; grid-template-columns: 1fr 52px; gap: 8px; align-items: center; padding: 10px; border-radius: 16px; background: #fff; margin-bottom: 8px; }
+    .cg-own b { display: block; font-size: 12px; } .cg-own small { display: block; color: #6B7079; font-size: 8.5px; margin: 2px 0 6px; }
+    .cg-own em { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: var(--c); color: #fff; font: 700 9.5px/1 var(--font); font-style: normal; }
+    .cg-own em .x-ic { width: 12px; height: 12px; }
+    .cg-own img { width: 52px; height: 52px; object-fit: contain; }
+    .x-city-guide .x-nav { background: rgba(255,255,255,.94); }
+    .x-city-guide .x-nav .x-ic { width: 17px; height: 17px; }
+    .x-city-guide .x-nav > span { font-size: 8.5px; }
+    .x-city-guide.x-d { background: #fff; gap: 0; }
+    .x-city-guide [data-tab], .x-city-guide [data-sheet], .x-city-guide [data-go], .app-sheet [data-tab], .app-sheet [data-sheetclose] { cursor: pointer; }
+    .x-city-guide.page-root > *, .pg-rec > *, .pg-add > * { flex-shrink: 0; }
+    .cg-rec-img.photo img { height: 70px; object-fit: cover; border-radius: 12px; }
+    .cg-row { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 8px; overflow: hidden; margin-inline-end: -12px; }
+    .cg-nc { display: grid; gap: 1px; padding: 7px 7px 9px; border-radius: 16px; background: #fff; min-width: 0; }
+    .cg-nc-img { position: relative; height: 74px; margin-bottom: 5px; display: grid; place-items: center; }
+    .cg-nc-img img { width: 100%; height: 74px; object-fit: contain; }
+    .cg-nc-img.photo img { object-fit: cover; border-radius: 11px; }
+    .cg-nc-badge, .cg-nc-new { position: absolute; top: 5px; left: 5px; display: flex; align-items: center; gap: 2px; padding: 3px 7px; border-radius: 999px; background: #fff; font-size: 9px; font-weight: 700; box-shadow: 0 1px 5px rgba(0,0,0,.14); }
+    .cg-nc-badge .x-ic { width: 10px; height: 10px; color: #F5A623; } .cg-nc-badge em { font-style: normal; color: #7A7F88; font-weight: 500; }
+    .cg-nc-new { color: var(--c); }
+    .cg-nc-heart { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 1px 5px rgba(0,0,0,.14); }
+    .cg-nc-heart .x-ic { width: 13px; height: 13px; }
+    .cg-nc b { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cg-nc small { color: #7A7F88; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cg-nc-meta { display: flex; align-items: center; gap: 3px; margin-top: 2px; color: #16171B !important; font-weight: 600; }
+    .cg-nc-meta .x-ic { width: 11px; height: 11px; }
+    .cg-list { display: grid; gap: 9px; padding: 6px 0 24px; }
+    .x-city-guide.pg-rec, .x-city-guide.pg-add, .x-city-guide.pg-notif { background: #F1F2F4; }
+    .cg-step { color: #7A7F88; font-size: 9.5px; font-weight: 600; margin-top: 6px; }
+    .cg-h { font-size: 16px; font-weight: 800; }
+    .cg-prog { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 4px 0 6px; }
+    .cg-prog i { height: 4px; border-radius: 2px; background: #E4E6EA; } .cg-prog i.on { background: var(--c); }
+    .cg-form { display: grid; gap: 8px; }
+    .cg-form label { display: grid; gap: 4px; font-size: 10.5px; }
+    .cg-in { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-radius: 12px; background: #fff; color: #9AA0A8; font-size: 10px; }
+    .cg-ta { height: 54px; align-items: flex-start; }
+    .cg-sel .x-ic { width: 14px; height: 14px; color: #16171B; }
+    .cg-up { display: grid; justify-items: center; gap: 5px; padding: 12px; border-radius: 12px; background: #fff; color: #7A7F88; font-weight: 600; font-size: 10px; }
+    .cg-up i { width: 34px; height: 34px; border-radius: 50%; background: #FFE6D6; color: var(--c); display: grid; place-items: center; }
+    .x-btn.cg-round { display: flex; justify-content: center; align-items: center; gap: 6px; border-radius: 999px; }
+    .cg-next { margin: auto 0 24px; flex: none; }
+    .cg-empty { flex: 1; display: grid; align-content: center; justify-items: center; gap: 6px; text-align: center; padding: 0 10px 60px; }
+    .cg-empty svg { width: 86%; }
+    .cg-empty b { font-size: 14px; font-weight: 800; } .cg-empty small { color: #7A7F88; font-size: 10px; line-height: 1.5; }
+    .cg-wel { display: grid; justify-items: center; gap: 8px; text-align: center; padding-top: 16px; }
+    .cg-wel-logo { width: 92px; height: 92px; border-radius: 50%; background: #fff; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 0 8px #FFF4EC; }
+    .cg-wel-logo img { width: 84%; height: 84%; object-fit: contain; }
+    .cg-wel-t { font-size: 16px; font-weight: 800; margin-top: 6px; } .cg-wel-s { color: #7A7F88; font-size: 10px; }
+    .cg-feats { display: grid; gap: 7px; width: 100%; text-align: left; margin: 4px 0; }
+    .cg-feats span { display: grid; grid-template-columns: 30px 1fr; gap: 9px; align-items: center; font-weight: 600; font-size: 10.5px; }
+    .cg-feats i { width: 30px; height: 30px; border-radius: 9px; background: #fff; color: var(--c); display: grid; place-items: center; }
+    .cg-wel .x-btn { width: 100%; }
+    .cg-outline { width: 100%; padding: 9px 12px; border-radius: 999px; background: #fff; border: 1px solid #E4E6EA; color: #6B7079; font-size: 10px; text-align: left; }
+    .cg-outline b { color: var(--c); } .cg-center { text-align: center; color: #16171B; }
+    .cg-wel-links { display: flex; justify-content: center; gap: 12px; color: #6B7079; font-size: 9.5px; font-weight: 600; margin: 6px 0 14px; }
+    .cg-wel-links span { display: flex; align-items: center; gap: 4px; } .cg-wel-links .x-ic { width: 13px; height: 13px; }
+    .cg-acc-top b { font-size: 18px; font-weight: 800; }
+    .cg-acc-top i { width: 30px; height: 30px; border-radius: 50%; background: #E4E6EA; display: grid; place-items: center; }
+    .cg-prof { display: grid; grid-template-columns: 40px 1fr 28px; gap: 10px; align-items: center; padding: 10px; border-radius: 16px; background: #fff; }
+    .cg-av { width: 40px; height: 40px; border-radius: 50%; background: #FFE6D6; color: #C2410C; display: grid; place-items: center; font-weight: 800; font-size: 17px; }
+    .cg-prof b { display: block; font-size: 13px; } .cg-prof small { color: #7A7F88; font-size: 9.5px; letter-spacing: .03em; }
+    .cg-prof i { width: 28px; height: 28px; border-radius: 50%; background: #FFF1E8; color: var(--c); display: grid; place-items: center; }
+    .cg-sec { color: #7A7F88; font-size: 10px; font-weight: 600; margin-top: 4px; }
+    .cg-alist { display: grid; border-radius: 16px; background: #fff; padding: 0 10px; }
+    .cg-alist span { display: grid; grid-template-columns: 18px 1fr 16px; gap: 9px; align-items: center; padding: 11px 0; font-weight: 600; font-size: 11px; }
+    .cg-alist span + span { border-top: 1px solid #EEF0F2; }
+    .app-sheet { position: absolute; inset: 0; z-index: 40; background: none; font: 500 10.5px/1.35 var(--font); color: #16171B; }
+    .app-sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.42); }
+    .app-sheet-card { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 8px; padding: 10px 16px 26px; border-radius: 22px 22px 0 0; background: #fff; text-align: center; }
+    .app-sheet-grab { justify-self: center; width: 34px; height: 4px; border-radius: 2px; background: #DADDE2; margin-bottom: 4px; }
+    .cg-lock { justify-self: center; width: 54px; height: 54px; border-radius: 50%; background: #FFF1E8; display: grid; place-items: center; }
+    .cg-lock i { width: 40px; height: 40px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; }
+    .cg-sh-t { font-size: 15px; font-weight: 800; } .cg-sh-s { color: #6B7079; font-size: 10px; line-height: 1.45; margin-bottom: 4px; }
+    .cg-notnow { color: #6B7079; font-weight: 600; padding: 4px; }
+    .app-sheet .cg-sec { text-align: left; }
+    .cg-sh-h { text-align: left; font-size: 15px; font-weight: 800; }
+    .cg-seg { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 999px; background: #F1F2F4; }
+    .cg-seg span { display: flex; justify-content: center; align-items: center; gap: 4px; padding: 7px 0; border-radius: 999px; color: #6B7079; font-size: 9.5px; }
+    .cg-seg .on { background: #fff; color: #16171B; font-weight: 700; } .cg-seg .on .x-ic { color: var(--c); } .cg-seg .x-ic { width: 13px; height: 13px; }
+    .cg-radio { display: grid; gap: 2px; }
+    .cg-radio span { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 11.5px; }
+    .cg-radio span:first-child { font-family: "Plex Arabic", var(--font); }
+    .cg-radio i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #CDD1D6; display: grid; place-items: center; }
+    .cg-radio i.on { border: 0; background: var(--c); color: #fff; } .cg-radio .x-ic { width: 12px; height: 12px; }
+    .cg-togs { display: grid; gap: 6px; }
+    .cg-togs span { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 12px; border: 1px solid #ECEDEF; font-size: 11px; text-align: left; }
+    .cg-togs span .x-ic { color: var(--c); width: 15px; height: 15px; }
+    .cg-togs i { margin-left: auto; width: 32px; height: 19px; border-radius: 999px; background: #DADDE2; position: relative; }
+    .cg-togs i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 15px; height: 15px; border-radius: 50%; background: #fff; }
+    .cg-togs i.on { background: var(--c); } .cg-togs i.on::after { left: 15px; }
+    .applayer .x.tab-map { padding: 0; overflow: hidden; }
+    .tab-map .x-nav { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
+    .cg-mv { position: absolute; inset: 0; overflow: hidden; }
+    .cg-mv-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cg-mv-top { position: absolute; top: calc(var(--w) * .145); left: 10px; right: 10px; display: grid; grid-template-columns: 1fr 34px; gap: 7px; align-items: center; }
+    .cg-mv-top > i { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px -3px rgba(0,0,0,.25); }
+    .cg-mv-top .x-search { box-shadow: 0 2px 8px -3px rgba(0,0,0,.25); }
+    .cg-mv-chips { position: absolute; top: calc(var(--w) * .145 + 42px); left: 10px; right: 0; margin: 0; }
+    .cg-mv-chips span { box-shadow: 0 2px 6px -3px rgba(0,0,0,.25); }
+    .cg-mv-dot { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1.5px solid #FBC9A8; color: var(--c); display: grid; place-items: center; box-shadow: 0 2px 6px -2px rgba(0,0,0,.2); }
+    .cg-mv-dot .x-ic { width: 13px; height: 13px; }
+    .cg-mv-main { position: absolute; left: 34%; top: 38%; display: flex; align-items: center; padding-right: 9px; border-radius: 999px; background: #fff; box-shadow: 0 3px 10px -3px rgba(0,0,0,.3); font-size: 9.5px; white-space: nowrap; }
+    .cg-mv-main i { width: 30px; height: 30px; margin-right: 6px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(242,100,18,.2); }
+    .cg-mv-loc { position: absolute; left: 10px; bottom: 166px; width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px -3px rgba(0,0,0,.3); }
+    .cg-mv-card { position: absolute; left: 12px; right: 12px; bottom: 76px; display: grid; grid-template-columns: 58px 1fr; gap: 9px; align-items: center; padding: 9px; border-radius: 16px; background: #fff; border: 1.5px solid var(--c); box-shadow: 0 6px 18px -8px rgba(0,0,0,.35); }
+    .cg-mv-card img { width: 58px; height: 44px; object-fit: contain; }
+    .cg-mv-card b { display: block; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cg-mv-card small { display: block; color: #7A7F88; font-size: 8.5px; margin: 1px 0 5px; }
+    .cg-mv-card div { min-width: 0; }
+    .cg-mv-rate { display: flex; align-items: center; gap: 3px; font-weight: 700; font-size: 10px; } .cg-mv-rate .x-ic { width: 11px; height: 11px; color: #F5A623; } .cg-mv-rate em { font-style: normal; color: #7A7F88; font-weight: 500; }
+    .cg-mv-dir { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: var(--c); color: #fff; font: 700 9.5px/1 var(--font); font-style: normal; }
+    .cg-mv-dir .x-ic { width: 12px; height: 12px; }
+    .cg-logo-hero { height: 30%; flex: none; display: grid; place-items: center; padding: 0 18px; }
+    .cg-logo-hero img { width: 86%; height: auto; object-fit: contain; }
+    .cg-sheet { flex: 1; display: flex; flex-direction: column; gap: 8px; margin: 0 -12px; padding: 12px 12px 0; border-radius: 18px 18px 0 0; background: #F1F2F4; }
+    .cg-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: #FFF1E8; color: var(--c); font-weight: 700; font-size: 9.5px; }
+    .cg-pill .x-ic { width: 12px; height: 12px; }
+    .cg-sheet h4 { margin: 0; font-size: 17px; font-weight: 800; }
+    .cg-meta { display: flex; align-items: center; gap: 3px; color: #7A7F88; font-size: 9px; white-space: nowrap; overflow: hidden; }
+    .cg-meta .x-ic { width: 11px; height: 11px; }
+    .cg-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .cg-info span { display: grid; gap: 2px; padding: 7px; border-radius: 12px; background: #fff; }
+    .cg-info i { width: 22px; height: 22px; border-radius: 50%; background: #FFF1E8; color: var(--c); display: grid; place-items: center; margin-bottom: 3px; }
+    .cg-info i .x-ic { width: 12px; height: 12px; }
+    .cg-info small { color: #7A7F88; font-size: 8px; } .cg-info b { font-size: 11px; }
+    .cg-acts { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 8.5px; font-weight: 600; }
+    .cg-acts span { display: grid; justify-items: center; gap: 4px; }
+    .cg-acts i { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+    .cg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 4px; text-align: center; font-size: 10px; color: #9AA0A8; }
+    .cg-tabs b { color: #16171B; }
+    .cg-call { margin-top: auto; display: grid; grid-template-columns: 1fr 38px; gap: 8px; align-items: center; margin-inline: -12px; padding: 9px 12px 24px; background: #fff; border-radius: 16px 16px 0 0; }
+    .cg-call .x-btn { display: flex; justify-content: center; gap: 6px; border-radius: 999px; }
+    .cg-call > i { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #FBC9A8; color: var(--c); display: grid; place-items: center; }
 
     /* Wafeyyat */
     .x-wafeyyat { background: #D1E7F2; color: #1D232B; --c: #1E8FC2; padding: calc(var(--w) * .135) 0 0 !important; gap: 0 !important; }
     .wf-pad { padding: 0 12px; display: grid; gap: 8px; }
     .wf-top { display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; }
     .wf-top i { width: 30px; height: 30px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
-    .wf-logo { width: 86px !important; justify-self: center; mix-blend-mode: multiply; }
+    .wf-logo { width: 86px !important; justify-self: center; }
     .wf-hello { color: #6B7480; font-size: 10px; }
     .wf-title { font-size: 16px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
     .wf-loc { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; background: #E9F3F8; font-size: 10px; font-weight: 600; }
@@ -472,6 +761,107 @@
     .wf-chips i { width: 18px; height: 18px; border-radius: 50%; background: #9FD0E6; }
     .x-wafeyyat .x-fab { margin-top: -22px; }
     .wf-fablabel { display: grid; justify-items: center; gap: 2px; color: var(--c); font-weight: 600; }
+    .x-wafeyyat.page-root > *, .x-wafeyyat.x-d > *, .wf2-body > * { flex-shrink: 0; }
+    .x-wafeyyat [data-tab], .x-wafeyyat [data-swap], .x-wafeyyat [data-back] { cursor: pointer; }
+    .x-wafeyyat.x-d .navbar { display: none; }
+    .x-wafeyyat.x-d { background: #fff; }
+    .wf2-search { padding: 10px 12px; } .wf2-search span { color: #8A929C; }
+    .wf2-filters { display: flex; gap: 5px; }
+    .wf2-filters span { display: flex; align-items: center; gap: 4px; padding: 7px 9px; border-radius: 999px; background: #E9F3F8; border: 1px solid #fff; font-size: 10px; font-weight: 600; white-space: nowrap; }
+    .wf2-filters span:first-child { flex: 1; } .wf2-filters .x-ic { width: 11px; height: 11px; } .wf2-filters span:first-child .x-ic:first-child { color: var(--c); width: 13px; height: 13px; }
+    .wf-card > .x-ic { width: 14px; height: 14px; color: #555; }
+    .wf2-prov { position: relative; display: grid; gap: 3px; width: 82%; padding-bottom: 10px; border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 0 4px 14px -8px rgba(0,0,0,.3); }
+    .wf2-provimg { position: relative; height: 82px; } .wf2-bldg { width: 100%; height: 100%; display: block; }
+    .wf2-provtag { position: absolute; top: 7px; left: 8px; padding: 3px 9px; border-radius: 999px; background: #fff; font-size: 9.5px; }
+    .wf2-clogo { display: grid; justify-items: center; align-content: center; width: 46px; height: 46px; border-radius: 9px; background: #8E1F1F; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); line-height: 1; overflow: hidden; }
+    .wf2-clogo i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; display: grid; place-items: center; font: 700 11px/1 Georgia, serif; font-style: normal; }
+    .wf2-clogo b { margin-top: 2px; padding: 1px 2px; background: #fff; color: #111; font-size: 6.5px; font-weight: 800; } .wf2-clogo small { font-size: 3.5px; } .wf2-clogo em { font-size: 4px; font-style: normal; color: #fff; }
+    .wf2-prov .wf2-clogo { margin: -24px 0 0 10px; position: relative; }
+    .wf2-prov > b, .wf2-prov > small { padding: 0 10px; }
+    .wf2-prov > b { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; } .wf2-prov > small { display: flex; align-items: center; gap: 3px; color: #555; font-size: 9px; }
+    .wf2-prov > small .x-ic { width: 11px; height: 11px; }
+    .wf2-ver { color: #1E8FC2; display: inline-grid; } .wf2-ver .x-ic { width: 14px; height: 14px; }
+    .wf2-obs { display: grid; gap: 7px; }
+    .wf2-ob { display: grid; grid-template-columns: 44px 1fr 14px; gap: 9px; align-items: center; padding: 8px; border-radius: 14px; border: 1px solid #E5EAEE; }
+    .wf2-ob b { display: block; font-family: "Plex Arabic", var(--font); font-size: 11px; font-weight: 600; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .wf2-ob small { color: #7A828C; font-size: 9.5px; }
+    .wf2-ob span { min-width: 0; } .wf2-ob > .x-ic { width: 13px; height: 13px; color: #9AA0A8; }
+    .wf2-paper { width: 44px; height: 44px; border-radius: 10px; background: #F4F4F2; border: 2px solid #CFE6F1; display: grid; align-content: center; justify-items: center; overflow: hidden; font-family: "Plex Arabic", serif; line-height: 1.1; color: #222; }
+    .wf2-paper small { font-size: 3.5px; color: #555; } .wf2-paper b { font-size: 9px; white-space: nowrap; font-weight: 700; }
+    .wf2-paper.big { width: 78px; height: 78px; border-radius: 50%; border: 3px solid #fff; justify-self: center; box-shadow: 0 0 0 6px rgba(255,255,255,.35); }
+    .wf2-paper.big small { font-size: 5px; } .wf2-paper.big b { font-size: 15px; }
+    .wf2-nav { background: #fff; }
+    .wf2-pad { padding: 0 12px; display: grid; gap: 9px; align-content: start; }
+    .x-wafeyyat.page-root.tab-funeral, .x-wafeyyat.page-root.tab-burial { background: #fff; }
+    .wf2-fun { padding-bottom: 10px; }
+    .wf2-seg3 { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 999px; background: #F1F3F5; border: 1px solid #E8ECEF; }
+    .wf2-seg3 span { padding: 7px 0; text-align: center; border-radius: 999px; color: #6B7480; font-size: 10.5px; } .wf2-seg3 .on { background: #fff; color: var(--c); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .wf2-locbar { display: grid; grid-template-columns: 34px 1fr 30px 30px; gap: 6px; align-items: center; padding: 5px; border-radius: 16px; border: 1px solid #E8ECEF; box-shadow: 0 2px 10px -6px rgba(0,0,0,.2); }
+    .wf2-lb { width: 34px; height: 34px; border-radius: 11px; background: #E3F1F8; color: var(--c); display: grid; place-items: center; }
+    .wf2-locbar small { display: block; color: #8A929C; font-size: 8.5px; } .wf2-locbar b { display: flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; white-space: nowrap; } .wf2-locbar b .x-ic { width: 11px; height: 11px; color: var(--c); }
+    .wf2-lr { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #E8ECEF; color: var(--c); display: grid; place-items: center; } .wf2-blk .x-ic { width: 14px; height: 14px; }
+    .wf2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .wf2-place { display: grid; gap: 2px; padding: 5px 5px 8px; border-radius: 14px; border: 1px solid #E8ECEF; min-width: 0; }
+    .wf2-ph { height: 104px; border-radius: 11px; background: #E8F3F8; border: 1px solid #D7E8F0; color: #5BB3D8; display: grid; place-items: center; margin-bottom: 4px; }
+    .wf2-ph .x-ic { width: 26px; height: 26px; } .wf2-ph.alt { background: linear-gradient(#DCEEF7, #F1E7D6); color: #B08A5A; }
+    .wf2-place b { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; } .wf2-place small { display: flex; align-items: center; gap: 3px; color: #7A828C; font-size: 9px; white-space: nowrap; overflow: hidden; }
+    .wf2-place small .x-ic { width: 11px; height: 11px; flex: none; }
+    .wf2-top { display: grid; gap: 6px; justify-items: center; padding: 0 12px 14px; background: #D1E7F2; }
+    .wf2-bar { display: grid; grid-template-columns: 32px 1fr 32px 32px; gap: 6px; align-items: center; width: 100%; }
+    .wf2-bar > i, .wf2-aibar > i { width: 32px; height: 32px; border-radius: 11px; background: rgba(255,255,255,.7); display: grid; place-items: center; }
+    .wf2-bar > b { text-align: center; font-size: 13px; font-weight: 600; grid-column: 2 / 4; }
+    .wf2-name { font-family: "Plex Arabic", var(--font); font-size: 14px; text-align: center; }
+    .wf2-sub { display: flex; align-items: center; gap: 4px; color: #6B7480; font-size: 10px; } .wf2-sub .x-ic { width: 12px; height: 12px; }
+    .wf2-btn { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: var(--c); color: #fff; font-weight: 600; font-size: 11px; } .wf2-btn.wide { width: 100%; }
+    .wf2-body { flex: 1; display: flex; flex-direction: column; gap: 8px; margin-top: -8px; padding: 12px 12px 0; border-radius: 18px 18px 0 0; background: #FAFAFA; }
+    .wf2-box { display: grid; gap: 8px; padding: 10px; border-radius: 14px; background: #fff; border: 1px solid #ECEFF2; }
+    .wf2-pdf { display: grid; grid-template-columns: 38px 1fr; gap: 9px; align-items: center; } .wf2-pdf i { height: 38px; border-radius: 9px; background: #EEF7FB; border: 1px solid #D7E8F0; color: #1E8FC2; display: grid; place-items: center; font-size: 8px; font-style: normal; }
+    .wf2-pdf b { display: block; font-size: 12px; } .wf2-pdf small { color: #7A828C; font-size: 9.5px; }
+    .wf2-bh { display: flex; align-items: center; gap: 8px; } .wf2-bh i { width: 26px; height: 26px; border-radius: 8px; background: #EEF7FB; color: var(--c); display: grid; place-items: center; } .wf2-bh b { font-size: 12px; }
+    .wf2-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 4px 4px; font-size: 11.5px; font-weight: 500; } .wf2-kv small { display: block; color: #7A828C; font-size: 9px; }
+    .wf2-doc { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 12px 10px; border: 3px double #222; background: #F3F3F1; font-family: "Plex Arabic", serif; color: #222; }
+    .wf2-doc b { font-size: 11px; } .wf2-doc small { font-size: 7.5px; color: #333; } .wf2-doc p { margin: 0; font-size: 8px; line-height: 1.5; } .wf2-doc strong { font-size: 14px; }
+    .wf2-doc i { width: 60%; height: 1px; background: #444; margin: 3px 0; }
+    .wf2-foot { position: sticky; bottom: 0; margin: auto -12px 0; padding: 8px 12px 22px; background: #fff; }
+    .wf2-hbar { display: flex; align-items: center; gap: 18px; padding: 4px 12px 22px; background: #D1E7F2; } .wf2-hbar b { font-size: 15px; font-weight: 600; } .wf2-hbar .x-ic { width: 18px; height: 18px; }
+    .wf2-body:has(.wf2-pills), .wf2-body:has(.wf2-seg2) { background: #fff; }
+    .wf2-pills { display: flex; gap: 6px; } .wf2-pills span { padding: 7px 12px; border-radius: 999px; background: #EFEFEF; color: #9AA0A8; font-size: 10.5px; } .wf2-pills .on { background: #D1E7F2; color: var(--c); padding-inline: 16px; }
+    .wf2-pcard { border-radius: 16px; overflow: hidden; background: #F6F6F6; border: 1px solid #ECEFF2; padding-bottom: 10px; display: grid; gap: 6px; }
+    .wf2-pimg { position: relative; height: 92px; } .wf2-ptag { position: absolute; top: 9px; left: 9px; padding: 3px 9px; border-radius: 6px; background: var(--c); color: #fff; font-size: 8.5px; font-weight: 600; letter-spacing: .03em; }
+    .wf2-pin { display: grid; grid-template-columns: 46px 1fr; gap: 9px; align-items: center; padding: 6px 10px 0; } .wf2-pin b { display: flex; align-items: center; gap: 4px; font-size: 11.5px; } .wf2-pin small { color: #7A828C; font-size: 9.5px; } .wf2-pin em { color: #F5A623; font-style: normal; } .wf2-pin strong { color: #16171B; }
+    .wf2-pcard p { margin: 0; padding: 0 10px; color: #8A929C; font-size: 9.5px; line-height: 1.45; }
+    .wf2-addr { display: flex; gap: 4px; padding: 0 10px; color: #8A929C; font-size: 9px; } .wf2-addr .x-ic { width: 12px; height: 12px; flex: none; }
+    .wf2-vd { margin: 2px 10px 0; padding-top: 8px; border-top: 1px solid #E5E8EB; color: var(--c); font-weight: 600; font-size: 10.5px; }
+    .x-wafeyyat.x-d:has(.wf2-phero) { padding-top: 0 !important; }
+    .wf2-phero { position: relative; height: 165px; } .wf2-pback { position: absolute; top: calc(var(--w) * .145); left: 12px; width: 30px; height: 30px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+    .wf2-pbody { background: #fff; margin-top: -18px; gap: 7px; } .wf2-pbody > .wf2-clogo { width: 62px; height: 62px; margin-top: -40px; } .wf2-pbody .wf2-clogo i { width: 26px; height: 26px; font-size: 14px; } .wf2-pbody .wf2-clogo b { font-size: 8px; }
+    .wf2-pname { display: flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 600; }
+    .wf2-chip { align-self: flex-start; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 10px; background: #E3F1F8; color: var(--c); font-size: 10px; font-weight: 500; } .wf2-chip.grey { background: #F2F3F5; color: #333; } .wf2-chip .x-ic { width: 12px; height: 12px; }
+    .wf2-pbody .wf2-addr { padding: 0; font-size: 10px; color: #555; }
+    .wf2-stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 9px 0; border-radius: 14px; border: 1px solid #E8ECEF; text-align: center; color: #7A828C; font-size: 9.5px; }
+    .wf2-stats span { display: grid; gap: 2px; } .wf2-stats span + span { border-left: 1px solid #E8ECEF; } .wf2-stats b { color: #16171B; font-size: 14px; } .wf2-stats em { color: #F5B400; font-style: normal; }
+    .wf2-pfoot { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin: auto -12px 0; padding: 8px 12px 22px; background: #fff; border-top: 1px solid #EEF0F2; }
+    .wf2-dir { display: flex; justify-content: center; align-items: center; gap: 5px; border-radius: 999px; border: 1px solid #E0E4E8; color: var(--c); font-weight: 600; font-size: 11px; }
+    .wf2-seg2 { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: #F2F2F2; } .wf2-seg2 span { padding: 8px 0; text-align: center; border-radius: 999px; font-size: 11px; font-weight: 500; } .wf2-seg2 .on { background: #D9EAF2; color: var(--c); }
+    .wf2-plan { display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: #F6F6F6; border: 1px solid #ECEFF2; }
+    .wf2-plan > .x-row { justify-content: flex-start; gap: 8px; } .wf2-plan > .x-row b { font-size: 19px; font-weight: 600; } .wf2-plan > .x-row em { font-size: 10px; color: #8A929C; font-style: normal; font-weight: 400; }
+    .wf2-plan > .x-row i { margin-left: auto; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #E1EEF4; }
+    .wf2-ribbon { padding: 5px 12px 5px 9px; background: var(--c); color: #fff; font-size: 10px; font-weight: 600; clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); }
+    .wf2-fh { font-size: 12px; } .wf2-plan > span { display: flex; align-items: center; gap: 6px; font-size: 10px; } .wf2-plan > span .x-ic { width: 13px; height: 13px; color: #3BA55C; flex: none; }
+    .wf2-sub-btn { margin: auto 0 24px; padding: 10px; border-radius: 999px; background: #A8D8EA; border: 1.5px solid #8CC9E0; color: #fff; text-align: center; font-weight: 600; font-size: 13px; }
+    .x-wafeyyat.x-d:has(.wf2-aibar) { padding: calc(var(--w) * .145) 12px 0 !important; gap: 8px !important; background: #fff; }
+    .wf2-aibar { display: flex; gap: 6px; } .wf2-aibar span { flex: 1; } .wf2-aibar > i { border-radius: 50%; background: #fff; box-shadow: 0 2px 8px -3px rgba(0,0,0,.25); }
+    .wf2-ailogo { width: 120px !important; align-self: center; margin-top: 18px; }
+    .wf2-aih { text-align: center; font-size: 17px; font-weight: 600; }
+    .wf2-ask { display: grid; gap: 22px; padding: 11px; border-radius: 18px; border: 1px solid #E5E8EB; background: #FCFCFC; color: #A0A6AE; font-size: 11px; }
+    .wf2-ask i { width: 28px; height: 28px; border-radius: 50%; background: #A8D8EA; color: #fff; display: grid; place-items: center; }
+    .wf2-try { color: #8A929C; font-size: 10px; }
+    .wf2-sugg { display: grid; gap: 6px; } .wf2-sugg span { display: grid; grid-template-columns: 26px 1fr 14px; gap: 9px; align-items: center; padding: 8px 10px; border-radius: 13px; border: 1px solid #E5E8EB; font-size: 11px; font-weight: 500; }
+    .wf2-sugg i { width: 26px; height: 26px; border-radius: 50%; background: #F2F3F5; color: #8A929C; display: grid; place-items: center; } .wf2-sugg i .x-ic { width: 13px; height: 13px; } .wf2-sugg > span > .x-ic { width: 13px; height: 13px; color: #9AA0A8; }
+    .wf2-chat { display: grid; gap: 10px; align-content: start; flex: 1; font-size: 11px; } .wf2-chat p { margin: 0; }
+    .wf2-me { justify-self: end; padding: 8px 13px; border-radius: 16px; background: #E9F5FA; border: 1px solid #CFE6F1; }
+    .wf2-done { display: flex; align-items: center; gap: 5px; color: #8A929C; font-size: 10px; } .wf2-done .x-ic:first-child { color: var(--c); width: 14px; height: 14px; } .wf2-done .x-ic:last-child { width: 11px; height: 11px; }
+    .wf2-opt { justify-self: start; padding: 7px 12px; border-radius: 999px; border: 1px solid #E0E4E8; font-weight: 500; font-size: 10.5px; }
+    .wf2-ask-bot { grid-template-columns: 18px 1fr 28px; gap: 8px; align-items: center; margin-bottom: 22px; border-radius: 999px; padding: 6px 6px 6px 12px; }
 
     /* Weideliver family: shop, store, driver */
     .x-wd { --c: #C8202F; background: #EFEFEF; color: #1D1F23; }
@@ -516,6 +906,8 @@
     .folder .ico i { width: 100%; aspect-ratio: 1; border-radius: 25%; background: linear-gradient(160deg, #E24A57, #B3121F); }
     .folder-ov { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(0,0,0,.25); backdrop-filter: blur(16px) saturate(120%); -webkit-backdrop-filter: blur(16px) saturate(120%); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
     .folder-ov.is-open { opacity: 1; pointer-events: auto; }
+    .folder-ov > div { width: 100%; display: grid; justify-items: center; }
+    .folder-panel > * { min-width: 0; }
     .folder-ov h5 { margin: 0 0 12px; color: #fff; font-size: calc(var(--w) * .07); font-weight: 600; text-align: center; }
     .folder-panel { width: 76%; padding: calc(var(--w) * .06); border-radius: calc(var(--w) * .1); background: rgba(255,255,255,.18); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--w) * .05) calc(var(--w) * .03); transform: scale(.6); transition: transform .45s var(--ios); }
     .folder-ov.is-open .folder-panel { transform: none; }
@@ -611,7 +1003,7 @@
 
     /* Responsive */
     @media (max-width: 960px) {
-      .home-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "device" "apps"; }
+      .home-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "device" "apps" "xp"; }
       .device-col { position: static; margin-bottom: 56px; }
       .stage { --pw: min(300px, 74vw); }
       .now { display: block; }
@@ -654,7 +1046,12 @@
       .lede { margin-top: 14px; font-size: 15.5px; }
       .cta { margin-top: 22px; gap: 8px; } .cta .btn { flex: 1 1 0; min-height: 50px; padding: 0 12px; }
       .stage { --pw: min(272px, 70vw, calc((100svh - 240px) * .4615)); padding: 14px 0; }
-      .editor { display: none; }
+      .stage .phone { order: 1; }
+      .editor { display: block; position: relative; order: 2; z-index: 0; top: auto; left: auto; transform: none; translate: none !important; width: 100%; height: 168px; margin-top: 16px; border-radius: 14px;
+        -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+      .is-coding .editor { opacity: 1; }
+      .ed-bar { height: 30px; padding: 0 12px; } .ed-bar i { width: 8px; height: 8px; } .ed-file { font-size: 10.5px; }
+      .ed-code { height: calc(100% - 30px); font-size: 10.5px; padding: 10px 10px 30px 0; }
       .device-col { margin-bottom: 36px; gap: 12px; }
       .device-note { font-size: 13px; padding-inline: 10px; }
       .apps-head h2, .sec-head h2 { font-size: 1.65rem; }
@@ -877,6 +1274,7 @@
     </div>
   </header>
 
+  <div class="tint-glow" aria-hidden="true"></div>
   <main id="top">
     <section class="landing" id="work" aria-label="Introduction and shipped apps">
       <div class="wrap home-grid">
@@ -947,7 +1345,6 @@
                   <a href="mailto:elsaed3766@gmail.com" aria-label="Email Elsayed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a>
                   <a href="https://wa.me/201060239912" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/></svg></a>
                   <a href="assets/Elsayed_Abdelmoneem_CV.pdf" download aria-label="Download CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M10 12.5h5M10 16h5"/></svg></a>
-                  <a href="https://github.com/elsayed235" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7.5-4.5 4.5L9 16.5M15 7.5l4.5 4.5-4.5 4.5"/></svg></a>
                 </div>
 
                 <div class="applayer" id="applayer" aria-live="polite"></div>
@@ -971,15 +1368,14 @@
           </div>
           <ul class="app-list" id="app-list"></ul>
         </div>
+
+        <div class="xp-col" id="experience">
+          <div class="sec-head"><h2>Experience</h2><p>From client apps in Saudi Arabia to leading a mobile team end to end. Scroll on and the phone follows.</p></div>
+          <div class="xp" id="xp"></div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="experience">
-      <div class="wrap">
-        <div class="sec-head"><h2>Experience</h2><p>From client apps in Saudi Arabia to leading a mobile team end to end.</p></div>
-        <div class="xp" id="xp"></div>
-      </div>
-    </section>
 
     <section class="section" id="skills">
       <div class="wrap">
@@ -1000,6 +1396,7 @@
         <dl class="facts">
           <div><dt>Education</dt><dd>B.Sc. Computers &amp; Information Systems, Mansoura University, 2024</dd></div>
           <div><dt>Languages</dt><dd>Arabic, native. English, professional working proficiency.</dd></div>
+          <div><dt>Military service</dt><dd>Completed</dd></div>
         </dl>
       </div>
     </section>
@@ -1018,7 +1415,6 @@
         <div class="channels">
           <a href="https://wa.me/201060239912" target="_blank" rel="noopener"><small>WhatsApp</small><span>+20 106 023 9912</span></a>
           <a href="https://www.linkedin.com/in/elsayed-abd-elmonem-arab" target="_blank" rel="noopener"><small>LinkedIn</small><span>elsayed-abd-elmonem-arab</span></a>
-          <a href="https://github.com/elsayed235" target="_blank" rel="noopener"><small>GitHub</small><span>elsayed235</span></a>
           <a href="assets/Elsayed_Abdelmoneem_CV.pdf" download><small>CV</small><span>Download PDF</span></a>
         </div>
       </div>
@@ -1026,7 +1422,7 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap"><p>© <span id="year">2026</span> Elsayed Abdelmoneem, Mansoura, Egypt</p><button type="button" id="to-top">Back to top</button></div>
+    <div class="wrap"><p>© <span id="year">2026</span> Elsayed Abdelmoneem, Cairo, Egypt</p><button type="button" id="to-top">Back to top</button></div>
   </footer>
   <div class="sheet" id="sheet" hidden>
     <div class="sheet-bg" data-close></div>
@@ -1061,7 +1457,7 @@
         stores: [
           { label: "Customer app", links: [[GP, "https://play.google.com/store/apps/details?id=zaheb.client.sa&hl=en"], [AS, "https://apps.apple.com/us/app/zaheb/id6476413582"]] },
           { label: "Driver app", links: [[GP, "https://play.google.com/store/apps/details?id=zaheb.driver.sa&hl=en"], [AS, "https://apps.apple.com/us/app/zaheb-driver/id6476413695"]] }] },
-      { id: "city-guide", name: "City Guide", cat: "City-wide services super-app", color: "#0F5C4E", screen: "city", stat: ["Model", "Multi-vendor"],
+      { id: "city-guide", name: "City Guide", cat: "City-wide services super-app", color: "#F26412", screen: "city", stat: ["Model", "Multi-vendor"],
         summary: "A multi-vendor marketplace for a whole city. Businesses showcase their products and services, and customers order and talk to vendors directly.",
         platforms: "Android and iOS", tags: ["Multi-vendor", "Ordering", "Vendor contact"],
         features: ["One marketplace for every business in the city", "Business profiles for products and services", "Ordering from any vendor", "Direct communication between customers and vendors"],
@@ -1081,7 +1477,7 @@
         stores: [{ links: [[GP, "https://play.google.com/store/apps/details?id=lbn.wafyyat.com"]] }] },
       { id: "reserva", name: "Reserva", cat: "E-commerce", color: "#E8457C", screen: "store", stat: ["Focus", "Checkout"],
         summary: "Store management, product catalogues, order flows, payments and vouchers, with checkout logic for discounts and wallets and solid validation and error handling.",
-        platforms: "Mobile", tags: ["Payments", "Vouchers", "Wallets"],
+        platforms: "Private client app", tags: ["Payments", "Vouchers", "Wallets"],
         features: ["Store management and product catalogues", "Order flows and payments", "Checkout logic for vouchers, discounts and wallets", "Robust validation and error handling"],
         stores: [] }
     ];
@@ -1097,20 +1493,21 @@
     };
 
     var JOBS = [
-      { company: "Code Craft", role: "Mobile Team Lead · Subcontracted development team delivering mobile apps for multiple client companies", start: "2022-01", end: null, label: "Jan 2022 to now",
-        points: ["Lead mobile delivery across client projects: scoping, task distribution, code reviews and release to the App Store and Google Play",
+      { company: "Code Craft", role: "Mobile Team Lead · UAE-based software house delivering mobile apps for multiple client companies · Remote from Egypt", start: "2022-01", end: null, label: "Jan 2022 to now",
+        points: ["Lead mobile delivery across client projects: scoping, sprint planning, task distribution, code reviews and release to the App Store and Google Play",
                  "Set architecture and state-management standards (Clean Architecture, BLoC) reused across projects",
                  "Build critical modules: payments, maps and real-time location tracking, push notifications and in-app services",
                  "Delivered Zaheb (ride-hailing, driver and customer apps) and City Guide (multi-vendor super-app) end to end",
+                 "Coordinate with product managers and client stakeholders to align mobile delivery with business goals",
                  "Mentor junior developers through code reviews and knowledge-sharing sessions to shorten onboarding"],
-        tags: ["Team lead", "Code review", "Clean Architecture", "BLoC", "Payments", "Maps", "Push notifications"] },
+        tags: ["Team lead", "Code review", "Clean Architecture", "BLoC", "Payments", "Maps", "Push notifications"], apps: ["zaheb", "city-guide"] },
       { company: "Treasure Company", role: "Flutter Developer · Dubai, UAE · Remote, part-time", start: "2022-01", end: "2025-07", label: "Jan 2022 to Jul 2025",
         points: ["Implemented BLoC-based state management for predictable data flow and a responsive UI",
                  "Set up CI/CD pipelines with automated unit, widget and integration tests",
                  "Reduced app size and load times through performance profiling and optimization",
                  "Worked in Agile/Scrum sprints: planning, reviews and retrospectives"],
         tags: ["BLoC", "CI/CD", "Automated testing", "Performance", "Agile/Scrum"] },
-      { company: "Awamer El Shabaka", role: "Flutter Developer · Saudi Arabia", start: "2020-07", end: "2022-01", label: "Jul 2020 to Jan 2022",
+      { company: "Awamer El Shabaka", role: "Flutter Developer · Saudi company", start: "2020-07", end: "2022-01", label: "Jul 2020 to Jan 2022",
         points: ["Built and shipped multiple Flutter apps for Saudi clients on Google Play and the App Store",
                  "Wrote technical documentation for internal teams and client stakeholders"],
         tags: ["Flutter", "Client apps", "Documentation"] }
@@ -1120,8 +1517,9 @@
       { name: "Mobile", title: "Cross-platform first, native when it counts.", text: "Six-plus years of production Flutter apps with custom widgets and animations, plus Swift (iOS) and Kotlin or Java (Android) for native modules when a feature needs them.", items: ["Flutter", "Dart", "Swift (iOS)", "Kotlin", "Java", "Native module integration", "Custom widgets", "Animations"] },
       { name: "Architecture", title: "Codebases that stay readable as they grow.", text: "Clean Architecture and MVVM across large modular codebases, with the state approach chosen per project.", items: ["Clean Architecture", "MVVM", "BLoC", "Provider", "GetX"] },
       { name: "Back end", title: "Ships its own endpoints.", text: "Ships its own backend endpoints in Laravel, Firebase and Firebase Functions, on AWS, integrated over REST, GraphQL and WebSockets.", items: ["Laravel", "Firebase", "Firebase Functions", "REST", "GraphQL", "WebSockets", "AWS"] },
-      { name: "AI and agents", title: "Shorter cycles, same quality bar.", text: "Claude, Cursor and Copilot every day for features, refactoring and review, plus tool-calling agents and MCP integrations that automate delivery and internal workflows.", items: ["Claude", "Cursor", "Copilot", "Tool-calling agents", "MCP"] },
-      { name: "Quality and delivery", title: "Tested, profiled and shipped on schedule.", text: "CI/CD with GitHub Actions and Bitrise, unit, widget and integration testing, and performance profiling, run inside Agile/Scrum.", items: ["GitHub Actions", "Bitrise", "Unit tests", "Widget tests", "Integration tests", "Profiling", "Git", "Agile/Scrum"] }
+      { name: "AI and agents", title: "Shorter cycles, same quality bar.", text: "Turns a feature into a clear written spec that AI coding agents (Claude, Cursor, Copilot) execute end to end, from scaffolding and refactoring to tests, then reviews every change before merge. Builds tool-calling agents and MCP integrations that automate repetitive delivery and team workflows.", items: ["Claude", "Cursor", "Copilot", "Tool-calling agents", "MCP"] },
+      { name: "Quality and delivery", title: "Tested, profiled and shipped on schedule.", text: "CI/CD with GitHub Actions and Bitrise, unit, widget and integration testing, and performance profiling, run inside Agile/Scrum.", items: ["GitHub Actions", "Bitrise", "Unit tests", "Widget tests", "Integration tests", "Profiling", "Git", "Agile/Scrum"] },
+      { name: "Agile and project management", title: "Plans that turn into releases.", text: "Runs the full Scrum cycle for the mobile team: sprint planning, backlog refinement and estimation, daily stand-ups, reviews and retrospectives. Breaks client scopes into tasks and milestones, distributes work, tracks delivery against deadlines and keeps product managers and stakeholders aligned.", items: ["Scrum", "Sprint planning", "Backlog refinement", "Estimation", "Retrospectives", "Release planning", "Stakeholder updates"] }
     ];
 
     /* ---------- Phone screens ---------- */
@@ -1191,10 +1589,68 @@
       chat: '<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/>',
       store: '<path d="M4 9 5.5 4.5h13L20 9M4 9v11h16V9M4 9h16M9.5 20v-5h5v5"/>',
       route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M7.8 16.6c1.6-1.4 2.2-3 4.2-4.6s2.6-3.2 4.2-4.6" stroke-dasharray="2.4 2.2"/>',
-      send: '<path d="M4 12 20 4l-6 16-3-7z"/>'
+      send: '<path d="M4 12 20 4l-6 16-3-7z"/>',
+      sliders: '<path d="M4 8h9M18 8h2M4 16h3M12 16h8"/><circle cx="15.5" cy="8" r="2.2"/><circle cx="9.5" cy="16" r="2.2"/>',
+      pinPlus: '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><path d="M12 8v5M9.5 10.5h5"/>',
+      map: '<path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
+      heart: '<path d="M12 19.5S4 14.8 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2c0 5.6-8 10.3-8 10.3z"/>',
+      tag: '<path d="M4 12.5V4.5h8l8 8-8 8z"/><circle cx="8.3" cy="8.8" r="1.4"/>',
+      eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+      arrowUR: '<path d="M7 17 17 7M9 7h8v8"/>',
+      cap: '<path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5z"/><path d="M6.5 11.5v4.3c3.3 2.3 7.7 2.3 11 0v-4.3"/>',
+      clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+      star: '<path d="m12 3.8 2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>',
+      starF: '<path fill="currentColor" d="m12 3.8 2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>',
+      directions: '<path d="m12 2.8 9.2 9.2-9.2 9.2L2.8 12z"/><path d="M9 14v-2.5a1.5 1.5 0 0 1 1.5-1.5H15m-2-2 2 2-2 2"/>'
     };
+    P.target = '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>';
+    P.camera = '<path d="M4 8.5h3l1.5-2h7L17 8.5h3v11H4z"/><circle cx="12" cy="13.5" r="3.2"/>';
+    P.gear = '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>';
+    P.lock = '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/>';
+    P.sun = '<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>';
+    P.moon = '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>';
+    P.monitor = '<rect x="3.5" y="4.5" width="17" height="11.5" rx="1.5"/><path d="M9 20h6M12 16v4"/>';
+    P.globe = '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>';
+    P.headset = '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/>';
+    P.check = '<path d="m6 12.5 4 4 8-9"/>';
+    P.storePlus = '<path d="M4 9 5.5 4.5h13L20 9M4 9v11h9M20 9v4M4 9h16"/><path d="M18 15.5v5M15.5 18h5"/>';
+    P.phoneDev = '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>';
+    P.heartF = '<path fill="currentColor" d="M12 19.5S4 14.8 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2c0 5.6-8 10.3-8 10.3z"/>';
+    /* City Guide: signed-in state for the demo, and links between its screens */
+    var cgIn = false;
+    function cgGo(page) { return ' data-go="city-guide" data-page="' + page + '" role="button" tabindex="0"'; }
+    function cgNav(on) {
+      var last = cgIn ? ["user", "Account", "account"] : ["user", "Sign in", "signin"];
+      return '<div class="x-nav">' + [["home", "Home", "home"], ["map", "Map", "map"], ["heart", "Favourites", cgIn ? "" : "sheet:signin"], ["ticket", "Offers", cgIn ? "" : "sheet:signin"], last].map(function (it, k) {
+        var act = it[2] && k !== on ? (it[2].indexOf("sheet:") === 0 ? ' data-sheet="' + it[2].slice(6) + '"' : ' data-tab="' + it[2] + '"') + ' role="button" tabindex="0" aria-label="Open ' + it[1] + '"' : '';
+        return '<span class="' + (k === on ? "on" : "") + '"' + act + '>' + S(it[0]) + it[1] + '</span>';
+      }).join("") + '</div>';
+    }
+    function cgRec(img, photo, views, dist, rate, name, sub, hot) {
+      return '<div class="cg-rec"' + (hot ? ' data-hot' : '') + '><div class="cg-rec-img' + (photo ? ' photo' : '') + '">' + IMG(img) + '<span class="cg-views">' + views + ' ' + S("eye") + '</span></div>' +
+        '<div class="cg-rec-side"><div class="cg-stats"><span><small>Distance</small><b>' + dist + '<em>km</em></b></span><span><small>Rating</small><b>' + rate + '<em>★</em></b></span></div>' + CGMAP + '</div>' +
+        '<div class="cg-rec-txt"><b>' + name + '</b><small>' + sub + '</small></div><i class="cg-go">' + S("arrowUR") + '</i></div>';
+    }
+    function cgCard(img, photo, badge, name, cat, meta) {
+      return '<div class="cg-nc"><div class="cg-nc-img' + (photo ? ' photo' : '') + '">' + IMG(img) + badge + '<i class="cg-nc-heart">' + S("heart") + '</i></div>' +
+        '<b>' + name + '</b><small>' + cat + '</small><small class="cg-nc-meta">' + S("pin") + meta + '</small></div>';
+    }
+    var CGPIN = function (ic, x, y) { return '<i class="cg-mv-dot" style="left:' + x + '%;top:' + y + '%">' + S(ic) + '</i>'; };
+    function cgMapTab() { return '<div class="cg-mv"><svg class="cg-mv-bg" viewBox="0 0 300 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<rect width="300" height="560" fill="#F6EFDF"/><path d="M0 0h120L0 60z" fill="#ADD6F2"/><path d="M190 300l70-18 22 70-64 22z" fill="#CEE2BF"/><path d="M40 210h26v20H40zM230 120h20v16h-20z" fill="#CEE2BF"/>' +
+      '<g stroke="#fff" fill="none"><path d="M-10 250 310 150M-10 430 310 330M60 -10 120 570" stroke-width="9"/><path d="M-10 120 310 30M-10 340 310 245M180 -10 240 570M-10 520 310 430" stroke-width="5"/>' +
+      '<path d="M0 180h300M0 300h300M0 390h300M100 0v560M150 0v560M250 0v560M30 60l40 500M210 0l30 560" stroke-width="2.4"/></g>' +
+      '<g fill="#8A7F6C" font-family="sans-serif" font-size="10"><text x="44" y="222" transform="rotate(-17 44 222)">New Damietta City Rd</text><text x="200" y="176" transform="rotate(-17 200 176)">Ezbet Al Nagar</text><text x="125" y="292" font-weight="700" letter-spacing="1">THANI</text></g></svg>' +
+      '<div class="cg-mv-top"><div class="x-search">' + S("search") + '<span>Search places, services or categories</span></div><i>' + S("menu") + '</i></div>' +
+      '<div class="cg-chips cg-mv-chips"><span class="on">' + S("grid") + 'All</span><span>' + IMG("cg2-bank.jpg") + 'Banks</span><span>' + IMG("cg2-food.jpg") + 'Restaurants</span></div>' +
+      '<span class="cg-mv-main"><i>' + S("heart") + '</i><b>Al Amal Lab, New Damietta</b></span>' +
+      CGPIN("tag", 4, 47) + CGPIN("bag", 58, 49) + CGPIN("store", 58, 55) + CGPIN("home", 61, 65) + CGPIN("cap", 37, 70) + CGPIN("truck", 55, 71) +
+      '<i class="cg-mv-loc">' + S("target") + '</i>' +
+      '<div class="cg-mv-card">' + IMG("cg2-amal.jpg") + '<div><b>Al Amal Lab, New Damietta</b><small>Medical Laboratory · 1.0 km</small>' +
+      '<span class="x-row"><span class="cg-mv-rate">' + S("starF") + '4.0 <em>(4)</em></span><em class="cg-mv-dir">' + S("directions") + 'Directions</em></span></div></div></div>' + cgNav(1) }
+    var CGMAP = '<svg class="cg-map" viewBox="0 0 120 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="40" fill="#F3EEE4"/><path d="M-5 28H125M-5 12H125M30-5V45M78-5V45M100 -5 60 45" stroke="#fff" stroke-width="4"/><path d="M-5 20H125M54-5V45" stroke="#fff" stroke-width="2"/><path d="M58 6h12l-6 9z" fill="#F29A2E"/></svg>';
     function S(n, cls) { return '<svg class="x-ic ' + (cls || "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>'; }
-    var IMG = function (f, cls) { return '<img class="' + (cls || "") + '" src="assets/apps/' + f + '" alt="" loading="lazy" decoding="async">'; };
+    function IMG(f, cls) { return '<img class="' + (cls || "") + '" src="assets/apps/' + f + '" alt="" loading="lazy" decoding="async">'; }
     function nav(items, fab) {
       return '<div class="x-nav">' + items.map(function (it, k) {
         if (k === fab) return '<span' + (it[2] ? ' class="wf-fablabel"' : '') + '><i class="x-fab">' + S(it[0]) + '</i>' + (it[1] || "") + '</span>';
@@ -1202,21 +1658,164 @@
       }).join("") + '</div>';
     }
 
+    /* ---------- Sakan: rebuilt from the shipped English app ---------- */
+    P.share = '<circle cx="17" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m8.7 10.8 6.1-4M8.7 13.2l6.1 4"/>';
+    P.wa = '<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.6c.3-.6.6-.6 1-.6l.6 1.4c.1.3 0 .5-.2.7l-.4.5a6 6 0 0 0 3 2.8l.5-.6c.2-.2.4-.2.7-.1l1.4.7c0 .5-.2 1.1-.8 1.4-.6.3-1.5.4-3.2-.5a8 8 0 0 1-3-3c-.7-1.4-.1-2.3.4-2.7z" fill="currentColor" stroke="none"/>';
+    P.phoneF = '<path fill="currentColor" stroke="none" d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 5 5.1a1.5 1.5 0 0 1 1.5-1.6z"/>';
+    P.bed = '<path d="M3.5 18v-9M3.5 14.5h17V18M20.5 14.5v-3a2 2 0 0 0-2-2H10v5"/><circle cx="6.8" cy="11.3" r="1.6"/>';
+    P.bath = '<path d="M4 12.5h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6.5 12.5V6a2 2 0 0 1 3.8-.8M7 18.5 6 20.5M17 18.5l1 2"/>';
+    P.area = '<path d="m12 3.5 8.5 8.5-8.5 8.5L3.5 12z"/><path d="m8 12 4-4"/>';
+    P.docLines = '<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3.5"/>';
+    P.calc = '<path d="M5 6.5h5M7.5 4v5M14 6.5h5M5 15l4 4M9 15l-4 4M14 15.5h5M14 18.5h5"/>';
+    P.houseChart = '<path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/><path d="m8.5 16.5 2.5-2.5 2 1.5 3-3.5"/>';
+    P.sort = '<path d="M7 4v16M4 17l3 3 3-3M13 6h7M13 10.5h5.5M13 15h4"/>';
+    P.mapS = '<path d="M12 21s-6-5.2-6-9.8A6 6 0 0 1 18 11"/><circle cx="12" cy="10.5" r="2"/><circle cx="17.5" cy="17" r="2.8"/><path d="m19.6 19.1 1.9 1.9"/>';
+    P.warn = '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17h.01"/>';
+    P.mail = '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/>';
+    P.translate = '<path d="M3.5 6h9M8 4v2c0 4-2 7-4.5 8.5M5.5 9.5c1.5 2.5 3.5 4 6 5"/><path d="m12.5 20 4-9 4 9M14 17h5"/>';
+    P.docCheck = '<path d="M6 3.5h9l3.5 3.5v13H6z"/><path d="M9 9h6M9 12.5h6"/><circle cx="16.5" cy="17.5" r="3" fill="#fff"/><path d="m15.2 17.5 1 1 1.8-1.8"/>';
+    P.play = '<circle cx="12" cy="12" r="8.5"/><path d="m10 8.5 5 3.5-5 3.5z"/>';
+    P.cube = '<path d="m12 3.5 7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="m4.5 7.7 7.5 4.3 7.5-4.3M12 12v8.5"/>';
+    P.frame = '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/>';
+    P.trend = '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 16.5V13M12 16.5V10M16 16.5V8"/>';
+    P.close = '<path d="m6 6 12 12M18 6 6 18"/>';
+    P.crane = '<path d="M6 20.5V5.5h12M6 8.5h12M15 5.5v6M4 20.5h6M14 13.5h2v2h-2z"/>';
+    P.idUser = '<rect x="4" y="3.5" width="16" height="17" rx="3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17.5c1-2.2 2.6-3.2 4.5-3.2s3.5 1 4.5 3.2"/>';
+    P.hash = '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>';
+    P.globe2 = P.globe;
+    function skGo(page) { return ' data-go="sakan"' + (page ? ' data-page="' + page + '"' : '') + ' role="button" tabindex="0"'; }
+    var SAR = '<em class="sk2-sar">SAR</em>';
+    function skNav(on) {
+      return '<div class="x-nav sk2-nav">' + [["home", "Home", "tab:home"], ["search", "Search", "tab:search"], ["plus", "Request", "sheet:request"], ["edit", "Requests", "tab:requests"], ["menu", "Menu", "tab:menu"]].map(function (it, k) {
+        var t = it[2].split(":"), act = k === on ? "" : (t[0] === "sheet" ? ' data-sheet="' + t[1] + '"' : ' data-tab="' + t[1] + '"') + ' role="button" tabindex="0" aria-label="' + it[1] + '"';
+        return '<span class="' + (k === on ? "on" : "") + (k === 2 ? " sk2-req" : "") + '"' + act + '>' + (k === 2 ? "<i>" + S("plus") + "</i>" : S(it[0])) + it[1] + '</span>';
+      }).join("") + '</div>';
+    }
+    function skHead(t) { return '<div class="x-head sk2-hd"><b>' + t + '</b><span class="sk2-va">View All ›</span></div>'; }
+    function skCard(o) {
+      return '<div class="sk2-card"' + (o.hot ? ' data-hot' : o.go ? skGo() : '') + '><div class="sk2-card-img">' + IMG(o.img) + '<span class="sk2-ibtns"><i>' + S("share") + '</i><i>' + S("heart") + '</i></span></div>' +
+        '<div class="sk2-card-b"><b>' + o.t + '</b><small>' + S("pin") + o.loc + '</small><div class="sk2-specs">' + (o.beds ? '<span>' + S("bed") + o.beds + '</span><span>' + S("bath") + o.baths + '</span>' : '') + '<span>' + S("area") + o.area + ' m²</span></div>' +
+        '<div class="sk2-price"><span><b>' + o.price + SAR + '</b>' + (o.per ? '<i> / ' + o.per + '</i>' : '') + '<small>Ref# ' + o.ref + '</small></span><span class="sk2-cta"><i class="wa">' + S("wa") + '</i><i class="call">' + S("phoneF") + '</i></span></div></div></div>';
+    }
+    var SK_OFFICE = { img: "sk2-office.jpg", t: "Offices for Rent in Riyadh, Al Sulaymaniyah District", loc: "Riyadh, Al Sulaymaniyah", area: "3000", price: "1,500", per: "Monthly", ref: "85872" };
+    var SK_BUILD = { img: "sk2-build.jpg", t: "Apartment Residential for Rent in Makkah", loc: "Makkah, Jeddah, As Salamah", beds: 3, baths: 4, area: "189.09", price: "150,000", per: "Yearly", ref: "100925" };
+    var SK_FLOOR = { img: "sk2-floor.jpg", t: "Floor for Sale – Al Murjan District, Riyadh", loc: "Riyadh, Riyadh, Al Murjan", beds: 5, baths: 3, area: "149", price: "1,000,000", ref: "98783" };
+    function skX(o, extra) { var r = {}; for (var k in o) r[k] = o[k]; for (var j in extra) r[j] = extra[j]; return r; }
+    function skHome(buy) {
+      return '<div class="sk2-head"><div class="x-row"><img class="sk2-logo" src="assets/apps/sk2-logo.png" alt="sakan"><span class="sk2-hbtns"><i class="sk2-ai">' + S("sparkle") + '</i><i>' + S("bell") + '</i>' +
+        '<i class="sk2-cc"' + skGo("country") + ' aria-label="Country">' + IMG("sk2-f-sa.jpg") + 'SA' + S("chevD") + '</i></span></div>' +
+        '<div class="sk2-seg"><span class="' + (buy ? '' : 'on') + '"' + (buy ? ' data-tab="home" role="button" tabindex="0"' : '') + '>Rent</span><span class="' + (buy ? 'on' : '') + '"' + (buy ? '' : ' data-tab="buy" role="button" tabindex="0"') + '>Buy</span></div></div>' +
+        '<div class="x-search sk2-search" data-tab="search" role="button" tabindex="0">' + S("search") + '<span>Enter governorate or area ...</span></div>' +
+        '<div class="sk2-ttl2"><b>Sakan’s Services</b><small>Here are some of the selected services we provide.</small></div>' +
+        '<div class="sk2-svcs"><span' + skGo("login") + '><i>' + S("plusSq") + '</i>Post your property</span><span' + skGo("login") + '><i>' + S("docLines") + '</i>Request Your Property</span><span><i>' + S("calc") + '</i>Mortgage Calculator</span><span><i>' + S("houseChart") + '</i>Broker\'s network</span></div>' +
+        '<div class="sk2-dots"><i class="on"></i><i></i></div>' +
+        skHead("Most Trusted Partners") + '<div class="sk2-partners">' + IMG("sk2-p1.jpg") + IMG("sk2-p2.jpg") + IMG("sk2-p3.jpg") + IMG("sk2-p4.jpg") + '</div>' +
+        (buy ? skHead("Recommended For You") + '<div class="sk2-row"><div class="sk2-skel"></div><div class="sk2-skel"></div></div>' +
+          skHead("Featured Properties") + '<div class="sk2-row">' + skCard(skX(SK_FLOOR, { go: true })) + '<div class="sk2-skel"></div>' + '</div>'
+          : skHead("Featured Properties") + '<div class="sk2-row">' + skCard(skX(SK_OFFICE, { hot: true })) + skCard(skX(SK_BUILD, { go: true })) + '</div>') +
+        skHead("Latest Properties") + '<div class="sk2-row">' + skCard(skX(SK_FLOOR, { go: true })) + skCard(skX(SK_BUILD, { go: true })) + '</div>' +
+        skHead("Popular Cities") + '<div class="sk2-cities">' + IMG("sk2-jeddah.jpg") + IMG("sk2-makkah.jpg") + '</div>' +
+        '<div class="sk2-box"><b>Real Estate Appraisal Service</b><small>Request a real estate appraisal service now through local expert appraisers. You will receive an official, documented, and certified appraisal recognized by official authorities.</small><span class="x-btn sk2-btn">' + S("calc") + 'Request a Real Estate Appraisal</span></div>' +
+        '<b class="sk2-iam">I am a ..</b><div class="sk2-chips"><span class="on">' + S("idUser") + 'Individual owner</span><span>' + S("search") + 'Agency</span><span>' + S("crane") + 'Developer</span></div>' +
+        '<div class="sk2-box sk2-owner">' + IMG("sk2-owner.jpg") + '<b>Individual owner</b><ul><li>Curated packages designed specifically for property owners.</li><li>Easily list and manage your properties.</li><li>Reach thousands of potential buyers and tenants.</li><li>Get featured visibility across the platform.</li><li>Access insights and performance tracking tools.</li></ul><span class="x-btn sk2-btn">Explore Packages</span></div>' +
+        skNav(0);
+    }
+    function skReq(o) {
+      return '<div class="sk2-rq"><div class="x-row"><b>' + o.t + '</b><span class="sk2-ibtns sk2-ibtns-in"><i>' + S("share") + '</i><i>' + S("heart") + '</i></span></div><small>' + S("pin") + o.loc + '</small>' +
+        '<div class="sk2-specs"><span>' + S("bed") + o.beds + '</span><span>' + S("bath") + o.baths + '</span>' + (o.area ? '<span>' + S("area") + o.area + ' m²</span>' : '') + '</div><small class="sk2-ref">Reference Number: ' + o.ref + '</small>' +
+        '<div class="sk2-price"><span><b>' + o.price + '</b></span><span class="sk2-cta"><i class="wa">' + S("wa") + '</i><i class="call">' + S("phoneF") + '</i></span></div></div>';
+    }
+    var SK_FLAGS = [["kw", "Kuwait"], ["sa", "Saudi Arabia"], ["om", "Oman"], ["bh", "Bahrain"], ["ae", "United Arab Emirates"], ["qa", "Qatar"], ["uk", "United Kingdom"]];
+    /* ---------- Wafeyyat: rebuilt from the shipped English app ---------- */
+    P.flag = '<path d="M5.5 21V4M5.5 4.5h11l-2 4 2 4h-11"/>';
+    P.qr = '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2v2M18 18h2v2"/>';
+    P.badge = '<path fill="currentColor" stroke="none" d="m12 2.5 2.3 1.7 2.8-.2.9 2.7 2.4 1.5-.9 2.7.9 2.7-2.4 1.5-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.4-1.5.9-2.7-.9-2.7 2.4-1.5.9-2.7 2.8.2z"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2.2"/>';
+    P.mosque = '<path d="M5 20.5v-8a7 7 0 0 1 14 0v8zM12 5.5V3M3 20.5h18M10 20.5v-4a2 2 0 0 1 4 0v4"/>';
+    P.church = '<path d="M12 2.5v4M10 4.5h4M6 20.5v-9l6-5 6 5v9zM3.5 20.5h17M10 20.5v-4a2 2 0 0 1 4 0v4"/>';
+    P.tree = '<path d="M12 3 6.5 10h3L6 15h12l-3.5-5h3zM12 15v6"/>';
+    P.globeS = '<path d="M20 11a8 8 0 1 0-7.5 8"/><path d="M4 11h9M12 3.2c-2 2.2-2.6 5.6-2 9"/><circle cx="17" cy="17" r="2.8"/><path d="m19 19 2 2"/>';
+    P.blocks = '<rect x="4" y="5" width="16" height="6" rx="2" fill="currentColor"/><rect x="4" y="13" width="16" height="6" rx="2" fill="currentColor"/>';
+    P.idCard = '<rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M9 6V4h6v2"/><circle cx="9" cy="12" r="1.8"/><path d="M6.5 16.5c.6-1.4 1.4-2 2.5-2s1.9.6 2.5 2M14 11.5h4M14 14.5h3"/>';
+    P.arrowUp = '<path d="M12 19V5M6 11l6-6 6 6"/>';
+    P.newChat = '<path d="M4 5h16v11H9l-5 4z"/><path d="M12 7.5v6M9 10.5h6"/>';
+    P.people = '<circle cx="12" cy="9" r="2.5"/><circle cx="6" cy="10" r="2"/><circle cx="18" cy="10" r="2"/><path d="M8 17c.6-2.3 2-3.5 4-3.5s3.4 1.2 4 3.5M2.5 17c.4-1.6 1.6-2.6 3.5-2.6M21.5 17c-.4-1.6-1.6-2.6-3.5-2.6"/>';
+    P.money = '<rect x="3.5" y="5.5" width="15" height="10" rx="1.5"/><circle cx="11" cy="10.5" r="2"/><path d="M6.5 18.5h14V9.5"/>';
+    P.bulb = '<path d="M9 17.5h6M10 20.5h4M8 14a6 6 0 1 1 8 0c-1 .9-1 2-1 3.5H9c0-1.5 0-2.6-1-3.5z"/>';
+    P.checkG = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
+    P.backA = '<path d="M19 12H5M11 6l-6 6 6 6"/>';
+    function wfGo(page) { return ' data-swap="' + page + '" role="button" tabindex="0"'; }
+    function wfNav(on) {
+      return '<div class="x-nav wf2-nav">' + [["home", "Home", "home"], ["flower", "Funeral", "funeral"], ["plus", "Add", ""], ["doc", "Quotes", ""], ["user", "Profile", ""]].map(function (it, k) {
+        var act = it[2] && k !== on ? ' data-tab="' + it[2] + '" role="button" tabindex="0"' : '';
+        if (k === 2) return '<span class="wf-fablabel"><i class="x-fab">' + S("plus") + '</i>Add</span>';
+        return '<span class="' + (k === on ? "on" : "") + '"' + act + '>' + S(it[0]) + it[1] + '</span>';
+      }).join("") + '</div>';
+    }
+    var WF_BLDG = '<svg class="wf2-bldg" viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wfsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FBCD8"/><stop offset="1" stop-color="#DCE7F0"/></linearGradient></defs>' +
+      '<rect width="320" height="130" fill="url(#wfsky)"/><rect y="96" width="320" height="34" fill="#CFC9BF"/><rect y="94" width="320" height="4" fill="#B9B2A6"/>' +
+      '<rect x="0" y="62" width="70" height="34" fill="#E7E3DD"/><rect x="0" y="62" width="70" height="5" fill="#C9302C"/>' +
+      '<rect x="70" y="24" width="160" height="72" fill="#3B3F45"/><path d="M70 24h160v72" fill="none" stroke="#D62828" stroke-width="6"/><rect x="66" y="22" width="6" height="74" fill="#D62828"/>' +
+      '<text x="84" y="58" fill="#F2F2F2" font-family="Georgia, serif" font-size="15" letter-spacing="3" transform="rotate(-4 84 58)">COPPOLA</text>' +
+      '<rect x="168" y="30" width="34" height="44" fill="#C62828"/><rect x="170" y="32" width="30" height="40" fill="none" stroke="#fff" stroke-width="1"/><circle cx="185" cy="46" r="8" fill="none" stroke="#fff" stroke-width="2"/><text x="181" y="50" fill="#fff" font-family="sans-serif" font-size="10" font-weight="700">C</text>' +
+      '<rect x="118" y="60" width="9" height="36" fill="#D62828"/><g fill="#E6E6E6"><rect x="182" y="78" width="8" height="10"/><rect x="194" y="78" width="8" height="10"/><rect x="206" y="78" width="8" height="10"/></g>' +
+      '<rect x="230" y="12" width="90" height="84" fill="#2A2E34"/><g fill="#4A5058"><rect x="240" y="22" width="14" height="22"/><rect x="262" y="22" width="14" height="22"/><rect x="284" y="22" width="14" height="22"/></g>' +
+      '<g fill="#23272C"><circle cx="150" cy="104" r="2"/><rect x="148.5" y="106" width="3" height="10"/><circle cx="162" cy="102" r="2"/><rect x="160.5" y="104" width="3" height="12"/></g></svg>';
+    var WF_LOGO = '<span class="wf2-clogo"><i>C</i><b>COPPOLA</b><small>SINCE 1920</small><em>FUNERAL SERVICES</em></span>';
+    function wfPaper(name, big) { return '<span class="wf2-paper' + (big ? ' big' : '') + '" dir="rtl"><small>فقيدهم الغالي الراحل/ة</small><b>' + name + '</b><small>28 نوفمبر 2026م - 18 جمادى</small></span>'; }
+    var WF_OBITS = [["المربية الفاضلة سلام محمد شحادة", "28/11/2026", "سلام محمد شحادة"], ["عجلان صالح عبدالله", "28/11/2026", "عجلان صالح"], ["يوسف محمد معلن", "27/11/2026", "يوسف محمد"], ["سالم عبدالله سالم الغافري", "27/11/2026", "عبدالله سالم"]];
+    function wfPlaces(kind) {
+      var list = kind === "burial" ? [["Al Quoz Cemetery 2", "567R+876 - 4th St -…"], ["Al Quoz Cemetery 1", "569W+WMX - 34 1…"], ["Al Mankhool Cem…", "773R+96R - Al Man…"], ["Al Qusais Cemetery", "7CC9+38 Dubai - U…"]]
+        : [["Abu Al-Dahdah Al-…", "Institutions St, Ab…", "mosque"], ["Christ Church Jebe…", "Mena Jabal Ali - Je…", "church"], ["St. Ignatius Jacobi…", "24G7+H8Q - Jebel …", "church"], ["Christian Evangeli…", "Dubai Evangelical …", "church"]];
+      return '<div class="wf2-pad wf2-fun"><div class="wf2-seg3"><span class="' + (kind === "burial" ? "" : "on") + '"' + (kind === "burial" ? ' data-tab="funeral" role="button" tabindex="0"' : '') + '>Prayer Sites</span><span class="' + (kind === "burial" ? "on" : "") + '"' + (kind === "burial" ? '' : ' data-tab="burial" role="button" tabindex="0"') + '>Burial</span><span>Condolences</span></div>' +
+        '<div class="wf2-locbar"><i class="wf2-lb">' + S("globeS") + '</i><span><small>Showing places in</small><b>Dubai, United Ar…' + S("chevD") + '</b></span><i class="wf2-lr">' + S("search") + '</i><i class="wf2-lr wf2-blk">' + S("blocks") + '</i></div>' +
+        '<div class="wf2-grid">' + list.map(function (p) { return '<div class="wf2-place"><span class="wf2-ph' + (kind === "burial" ? '' : ' alt') + '">' + S(p[2] || "tree") + '</span><b>' + p[0] + '</b><small>' + S("pin") + p[1] + '</small></div>'; }).join("") + '</div></div>' + wfNav(1);
+    }
     /* ---------- Every app on the phone, rebuilt in the style of the shipped app ---------- */
     var PHONE = {
-      sakan: { name: "Sakan", project: "sakan", color: "#E3242B", rtl: true, snip: "sakan", live: "New apartment for rent near you", back: "سكن",
+      sakan: { name: "Sakan", project: "sakan", color: "#D71A20", snip: "sakan", live: "New apartment for rent near you", back: "Back",
         icon: '<b class="ico-txt">سكن</b>',
-        root: '<div class="sk-top"><span class="sk-logo">سكن</span>' + S("bell") + '</div>' +
-          '<div class="sk-tabs"><span class="on">إيجار</span><span>بيع</span><span>عطلات</span><span>للبدل</span></div>' +
-          '<div class="x-search"><span>ادخل المحافظة او المنطقة</span>' + S("search") + '</div>' +
-          IMG("sakan-banner.jpg", "sk-banner") + '<div class="x-dots"><i></i><i class="on"></i></div>' +
-          '<div class="x-head"><b>عقارات مميزة</b><span style="color:#8A8F98">عرض الكل</span></div>' +
-          '<div class="sk-cards"><div class="sk-card" data-hot>' + IMG("sakan-p1.jpg") + '<b>شقة للايجار في بنيد القار قطعة 2</b><small>العاصمة، بنيد القار قطعة 2</small><span class="sk-price">550 د.ك <em>/ شهري</em></span></div>' +
-          '<div class="sk-card">' + IMG("sakan-p2.jpg") + '<b>شقة للايجار</b><small>حولي، السالمية</small><span class="sk-price">375 د.ك</span></div></div>' +
-          '<div class="x-nav"><span class="sk-home">' + S("home") + 'الرئيسية</span><span>' + S("search") + '</span><span style="color:var(--c)">' + S("plusSq") + '</span><span>' + S("edit") + '</span><span>' + S("menu") + '</span></div>',
-        detail: { title: "تفاصيل العقار", html: IMG("sakan-p1.jpg", "x-hero") + '<h4>شقة للايجار في بنيد القار قطعة 2</h4><small>العاصمة، بنيد القار قطعة 2، رقم المرجع 144040</small>' +
-          '<span class="sk-price" style="font-size:18px">550 د.ك <em>/ شهري</em></span><div class="x-chips"><span>2 غرف</span><span>2 حمام</span><span>100 م²</span></div>' +
-          '<div class="x-btns"><span class="x-btn wa">واتساب</span><span class="x-btn ghost">اتصال</span></div>' } },
+        root: function () { return skHome(false); },
+        tabs: {
+          buy: function () { return skHome(true); },
+          search: function () { return '<div class="x-row sk2-ttl"><b>Search Result</b><i class="sk2-circ">' + S("sliders") + '</i></div>' +
+            '<div class="x-search sk2-search">' + S("search") + '<span style="color:#16171B">Select Location</span></div>' +
+            '<div class="sk2-chips sk2-chips2"><span class="on">Rent' + S("chevD") + '</span><span>Property Type' + S("chevD") + '</span><span>Popular Category' + S("chevD") + '</span></div>' +
+            '<div class="x-row sk2-found"><span><b>274</b> Properties found</span><span class="sk2-red">Reset All Filter</span></div>' +
+            '<div class="sk2-list">' + skCard(skX(SK_BUILD, { go: true })) + skCard(skX(SK_OFFICE, { go: true })) + '</div>' +
+            '<div class="sk2-float"><span>' + S("mapS") + 'Map</span><i></i><span>' + S("sort") + 'Sort</span></div>' + skNav(1); },
+          requests: function () { return '<b class="sk2-big">Requests</b><div class="x-search sk2-search">' + S("search") + '<span>Search by area, description, REF#</span></div>' +
+            '<div class="x-row sk2-rqf"><span class="sk2-pill">Market' + S("chevD") + '</span><span class="sk2-pill">Property Type' + S("chevD") + '</span><span class="sk2-red">Reset All Filter</span></div>' +
+            '<div class="sk2-list">' + skReq({ t: "Requesting Floor in Madinah, Madinah", loc: "Madinah, Madinah, Al Jamawat", beds: 5, baths: 3, area: "200", ref: "54032", price: "251,000" + SAR + " - 500,000" + SAR }) +
+            skReq({ t: "Requesting Apartment in Eastern Province, Aldammam", loc: "Eastern Province, Aldammam, Al Jamiyin", beds: 3, baths: 2, ref: "53987", price: '<i class="sk2-lt">Less than</i> 25,000' + SAR }) + '</div>' +
+            '<div class="sk2-float sk2-float1"><span>' + S("sort") + 'Sort</span></div>' + skNav(3); },
+          menu: function () { return '<b class="sk2-big">Menu</b>' +
+            '<div class="sk2-box"><b>Register with Sakan</b><small>Seeker, owner or agent- your real estate journey begins with Sakan! Register today and access features tailored just for you!</small><span class="x-btn sk2-btn"' + skGo("login") + '>Register now for free</span></div>' +
+            '<div class="sk2-menu"><span' + skGo("country") + '>' + S("globe") + 'Country<em>' + IMG("sk2-f-sa.jpg", "sk2-flag") + S("chevR") + '</em></span><span>' + S("translate") + 'Language<em>English' + S("chevR") + '</em></span></div>' +
+            '<div class="sk2-menu"><span>' + S("warn") + 'Complaints and suggestions<em>' + S("chevR") + '</em></span><span>' + S("mail") + 'Contact Us<em>' + S("chevR") + '</em></span></div>' +
+            '<small class="sk2-sec">Terms and conditions</small><div class="sk2-menu"><span>' + S("docCheck") + 'Terms and conditions</span><span>' + S("docCheck") + 'Privacy Policy</span><span class="sk2-ver">Version<em>5.3.17</em></span></div>' + skNav(4); }
+        },
+        sheets: {
+          request: '<i class="sk2-x" data-sheetclose role="button" tabindex="0" aria-label="Close">' + S("close") + '</i>' +
+            '<div class="sk2-opt"' + skGo("login") + '><i>' + S("plusSq") + '</i>Post Property Now' + S("chevR") + '</div>' +
+            '<div class="sk2-opt"' + skGo("login") + '><i>' + S("docLines") + '</i>Request Property Now' + S("chevR") + '</div>'
+        },
+        pages: {
+          login: { title: "", html: '<span class="sk2-skip" data-back role="button" tabindex="0">SKIP ›</span><b class="sk2-lt1">Enter your mobile number</b><small class="sk2-lt2">Please enter account information<br>to continue</small>' +
+            '<div class="sk2-box sk2-mob"><small>Mobile Number</small><div class="sk2-mobin">' + IMG("sk2-f-sa.jpg", "sk2-flag") + '<i></i><span>(+966)</span></div><small>We will ask you for OTP to verify your number.</small></div>' +
+            '<small class="sk2-or">OR</small><div class="sk2-alt">' + IMG("sk2-nafath.jpg") + '<span>Continue with Nafath</span></div><div class="sk2-alt"><i>' + S("mail") + '</i><span>Continue with Email</span></div>' +
+            '<span class="x-btn sk2-btn sk2-bottom">Continue</span>' },
+          country: { title: "", html: '<span class="sk2-lang">' + S("globe") + '<b>العربية</b></span><b class="sk2-lt1" style="font-size:19px">Welcome to Sakan</b><small class="sk2-lt2">The best property partner for you</small>' +
+            '<small class="sk2-sec">Select country</small><div class="sk2-cl">' + SK_FLAGS.map(function (f) { return '<span class="' + (f[0] === "sa" ? "on" : "") + '">' + IMG("sk2-f-" + f[0] + ".jpg", "sk2-flag") + f[1] + '<i></i></span>'; }).join("") + '</div>' +
+            '<span class="x-btn sk2-btn sk2-bottom">Log In or Sign Up</span><span class="sk2-skipc" data-back role="button" tabindex="0">Skip &amp; Continue ›</span>' }
+        },
+        detail: { title: "", html: '<div class="sk2-hero">' + IMG("sk2-office.jpg") + '<span class="sk2-ibtns sk2-hero-btns"><i>' + S("share") + '</i><i>' + S("heart") + '</i></span><span class="sk2-photos">' + S("image") + '10 Photo</span></div>' +
+          '<div class="sk2-dsheet"><div class="sk2-thumbs"><span class="on">' + IMG("sk2-office.jpg") + '</span>' + [2, 3, 4, 5].map(function (n) { return '<span>' + IMG("sk2-t" + n + ".jpg") + '</span>'; }).join("") + '</div>' +
+          '<div class="x-row sk2-dprice"><span><b>1,500' + SAR + '</b><i> /Monthly</i></span><span class="sk2-tag">For Rent</span></div><span class="sk2-feat">Featured</span>' +
+          '<b class="sk2-dt">Offices for Rent in Riyadh, Al Sulaymaniyah District</b><div class="x-row sk2-meta"><span>' + S("hash") + 'Ref# 85872</span><span>' + S("cal") + '11/12/2025</span><span class="sk2-mi">' + S("play") + S("cube") + S("frame") + '</span></div>' +
+          '<b class="sk2-dh">Info for Brokers</b><div class="sk2-brk"><div><i>' + S("trend") + '</i><span><b>Broker\'s Comission Details</b><small>Estimated Commission</small></span><em></em></div><span class="sk2-brkbtn">Join Broker\'s Network</span></div>' +
+          '<small class="sk2-sec">Property Information</small><div class="sk2-tbl"><span>Property Type<b>Commercial</b></span><span>Property Sub Type<b>Office</b></span><span>Video available<b>No</b></span><span>360 Image Available<b>No</b></span><span>Size<b>3000</b></span><span class="sk2-more">View More</span></div>' +
+          '<small class="sk2-sec">FAL License Information</small><div class="sk2-tbl"><span>Advertising license number<b>#7200791788</b></span><span>The unified number<b>#7005147454</b></span></div>' +
+          '<div class="sk2-dbar"><span class="x-btn sk2-btn">Rent Online</span><i class="wa">' + S("wa") + '</i><i class="call">' + S("phoneF") + '</i><i class="more">' + S("menu") + '</i></div></div>' } },
       zaheb: { name: "Zaheb", project: "zaheb", color: "#5DB043", rtl: true, snip: "zaheb", live: "Your driver is 3 min away", back: "ذاهب", glyph: "route",
         root: IMG("zaheb-map.jpg", "zh-map") + '<div class="zh-head">طلب الرحلة<i>' + S("arrowR") + '</i></div>' +
           '<div class="zh-sheet"><div class="zh-cars">' +
@@ -1230,18 +1829,66 @@
           '<div class="x-list"><div><i>' + S("user") + '</i><span><b>أحمد</b><small>تويوتا كامري، أبيض</small></span><span class="plate">ABC 1234</span></div></div>' +
           '<div class="zh-pay"><span>' + S("phone") + 'اتصال</span><span style="color:inherit">' + S("chat") + 'رسالة</span></div>' +
           '<span class="zh-btn" style="background:#F3F4F6;color:#E5484D">إلغاء الرحلة</span></div>' } },
-      "city-guide": { name: "City Guide", project: "city-guide", color: "#0F5C4E", rtl: true, snip: "city-guide", live: "Nour Bakery replied to you", back: "الرئيسية", glyph: "pin",
-        root: '<div class="x-row cg-top"><b>الرئيسية</b><span class="cg-bell">' + S("bell") + '<em>2</em></span></div>' +
-          '<div class="x-search">' + S("search") + '<span>ابحث عن مكان معين ...</span></div>' + IMG("cg-banner.jpg", "cg-banner") +
-          '<div class="cg-cats">' + [[3, "بيع واشتري"], [2, "البنوك والمكاتب"], [1, "المطاعم"], [0, "خدمات السيارات"], [7, "الأماكن الدينية"], [6, "المصالح الحكومية"], [5, "اماكن ترفية"], [4, "المزيد"]].map(function (c) {
-            return '<span>' + IMG("cg-cat" + c[0] + ".jpg") + c[1] + '</span>'; }).join("") + '</div>' +
-          '<div class="x-head"><b>منتجات مميزة</b><span style="color:var(--c)">إظهار الكل</span></div>' +
-          '<div class="cg-cards"><div class="cg-card" data-hot>' + IMG("cg-p1.jpg") + '<div><b>Italian bracelet</b><small>الحي التالت شارع لبنان</small></div></div>' +
-          '<div class="cg-card">' + IMG("cg-p2.jpg") + '<div><b>mg 7 2026</b><small>مدينة دمياط، مصر</small></div></div></div>' +
-          nav([["home", "الرئيسية"], ["mega", "إعلاناتي"], ["plus", ""], ["wallet", "المحفظة"], ["user", "حسابي"]], 2),
-        detail: { title: "تفاصيل المنتج", html: IMG("cg-p1.jpg", "x-hero") + '<h4>Italian bracelet</h4><small>الحي التالت شارع لبنان، 324 مشاهدة</small>' +
-          '<div class="x-list"><div><i>' + S("user") + '</i><span><b>صاحب الإعلان</b><small>رد خلال ساعة</small></span>' + S("chevL") + '</div></div>' +
-          '<div class="x-btns"><span class="x-btn wa">واتساب</span><span class="x-btn ghost">اتصال</span></div>' } },
+      "city-guide": { name: "City Guide", project: "city-guide", color: "#F26412", snip: "city-guide", live: "Arcadia space replied to you", back: "Home", glyph: "pin",
+        icon: '<img src="assets/apps/cg2-logo.jpg" alt="">',
+        root: function () { return '<div class="x-row cg-hi"><small>Good morning</small><span class="cg-rbtns"><i data-tab="map" role="button" tabindex="0" aria-label="Map">' + S("pinPlus") + '</i><i' + cgGo("notif") + ' aria-label="Notifications">' + S("bell") + '</i></span></div>' +
+          '<b class="cg-title">What are you looking for today?</b>' +
+          '<div class="x-search cg-search">' + S("search") + '<span>Search for cafés...</span><i class="cg-filter">' + S("sliders") + '</i></div>' +
+          '<div class="x-head"><b>Browse categories</b><span style="color:var(--c)">See All ›</span></div>' +
+          '<div class="cg-chips"><span class="on">' + S("grid") + 'All</span><span>' + IMG("cg2-bank.jpg") + 'Banks</span><span>' + IMG("cg2-food.jpg") + 'Restaurants</span></div>' +
+          '<div class="cg-sell"><i>' + S("tag") + '</i><span><b>Buy &amp; Sell</b><small>Buy and sell anything in your city</small></span><em' + cgGo("add") + '>' + S("plus") + 'Post</em></div>' +
+          '<div class="x-head"><b>Recommended for you</b><span style="color:var(--c)"' + cgGo("rec") + '>See All ›</span></div>' +
+          cgRec("cg2-arcadia.jpg", false, 674, "1.0", "4.0", "Arcadia space", "Workspaces · 5th floor, Bank of Alexandria building", true) +
+          '<div class="x-head"><b>Near you</b><span style="color:var(--c)">See All ›</span></div>' +
+          '<div class="cg-row">' + cgCard("cg2-arcadia.jpg", false, '<span class="cg-nc-badge">' + S("starF") + '4.0 <em>(20)</em></span>', "Arcadia space", "Workspaces", "1.0 km · 5th floor, Bank of Alexandria") +
+          cgCard("cg2-penguin.jpg", true, '<span class="cg-nc-badge">' + S("starF") + '5.0 <em>(7)</em></span>', "🐧 Penguin", "Clothes", "1.0 km · Shipping everywhere") + '</div>' +
+          '<div class="cg-own"><span><b>Own a business?</b><small>List it for free and get found by everyone in the city</small><em' + cgGo("add") + '>' + S("store") + 'Add your place</em></span>' + IMG("cg2-shop.jpg") + '</div>' +
+          '<div class="x-head"><b>Recently Added</b><span style="color:var(--c)">See All ›</span></div>' +
+          '<div class="cg-row">' + cgCard("cg2-atrabat.jpg", true, '<span class="cg-nc-new">New</span>', "Al Atrabat", "Restaurants", "4.8 km · New Damietta") +
+          cgCard("cg2-plastics.jpg", true, '<span class="cg-nc-new">New</span>', "Al Kayan Plastic Tools", "Decoration", "1.4 km · Old Damietta") + '</div>' +
+          cgNav(0); },
+        onTab: function (name) { if (name === "account") cgIn = true; },
+        tabs: {
+          map: cgMapTab,
+          signin: function () { return '<div class="cg-wel"><span class="cg-wel-logo">' + IMG("cg2-logo.jpg") + '</span><b class="cg-wel-t">Welcome to Your city guide</b>' +
+            '<small class="cg-wel-s">Every place in your city and its number, in one app</small>' +
+            '<div class="cg-feats"><span><i>' + S("heartF") + '</i>Save your favourite places for quick access</span><span><i>' + S("storePlus") + '</i>List your business for free</span><span><i>' + S("tag") + '</i>Follow categories and never miss an offer</span></div>' +
+            '<span class="x-btn cg-round" data-tab="account" role="button" tabindex="0">' + S("phoneDev") + 'Login with Phone</span>' +
+            '<span class="cg-outline" data-tab="account" role="button" tabindex="0">Don\'t have an account yet? <b>Create Account</b></span>' +
+            '<div class="cg-wel-links"><span>' + S("globe") + 'Arabic</span><span>' + S("headset") + 'Support</span><span>' + S("info") + 'Who are we</span></div></div>' + cgNav(4); },
+          account: function () { return '<div class="x-row cg-acc-top"><b>My account</b><i data-sheet="settings" role="button" tabindex="0" aria-label="Settings">' + S("gear") + '</i></div>' +
+            '<div class="cg-prof"><span class="cg-av">A</span><span><b>Araby 😎</b><small>01060239912</small></span><i>' + S("edit") + '</i></div>' +
+            '<small class="cg-sec">My activity</small><div class="cg-alist"><span>' + S("heart") + 'Favourites' + S("arrowR") + '</span><span>' + S("store") + 'My Places' + S("arrowR") + '</span></div>' + cgNav(4); }
+        },
+        sheets: {
+          signin: '<span class="cg-lock"><i>' + S("lock") + '</i></span><b class="cg-sh-t">Sign in first</b><small class="cg-sh-s">Sign in to save favourite places, add your business and rate places.</small>' +
+            '<span class="x-btn cg-round" data-tab="signin" role="button" tabindex="0">Sign in</span><span class="cg-outline cg-center" data-tab="signin" role="button" tabindex="0"><b style="color:inherit">Create Account</b></span><span class="cg-notnow" data-sheetclose role="button" tabindex="0">Not now</span>',
+          settings: '<b class="cg-sh-h">Settings</b><small class="cg-sec">Appearance</small><div class="cg-seg"><span class="on">' + S("sun") + 'Light</span><span>' + S("moon") + 'Dark</span><span>' + S("monitor") + 'Automatic</span></div>' +
+            '<small class="cg-sec">Language</small><div class="cg-radio"><span>العربية<i></i></span><span>English<i class="on">' + S("check") + '</i></span></div>' +
+            '<div class="cg-togs"><span>' + S("bell") + 'Notifications<i class="on"></i></span><span>New job alerts<i></i></span><span>New property alerts<i></i></span></div>'
+        },
+        pages: {
+          rec: { title: "Recommended for you", html: '<div class="cg-list">' +
+            cgRec("cg2-arcadia.jpg", false, 673, "1.0", "4.0", "Arcadia space", "Workspaces · 5th floor, Bank of Alexandria building") +
+            cgRec("cg2-penguin.jpg", true, 909, "1.0", "5.0", "🐧 Penguin", "Clothes · Shipping everywhere") +
+            cgRec("cg2-plastics.jpg", true, 421, "1.0", "5.0", "Al Kayan Plastic Tools", "Decoration · Old Damietta") +
+            cgRec("cg2-sorour.jpg", true, 975, "1.0", "5.0", "Sorour Veterinary Center", "Veterinary clinics") + '</div>' },
+          add: { title: "Add New Place", html: '<small class="cg-step">Step 1 of 4</small><b class="cg-h">Basic info</b><div class="cg-prog"><i class="on"></i><i></i><i></i><i></i></div>' +
+            '<div class="cg-form"><label>Place image<span class="cg-up"><i>' + S("camera") + '</i>Place image</span></label><label>Place Name<span class="cg-in">Place Name</span></label>' +
+            '<label>Description<span class="cg-in cg-ta">Description</span></label><label>Category<span class="cg-in cg-sel">Category' + S("chevD") + '</span></label>' +
+            '<label>Sub Category<span class="cg-in cg-sel">Sub Category' + S("chevD") + '</span></label></div><span class="x-btn cg-round cg-next">Next</span>' },
+          notif: { title: "Notifications", html: '<div class="cg-empty"><svg viewBox="0 0 220 120" aria-hidden="true"><path d="M10 112C30 40 55 20 80 60c15-25 40-20 50 0 20-35 60-30 80 52z" fill="#FFF1E8"/><path d="M10 112c40-30 160-30 200 0z" fill="#FFE6D6"/>' +
+            '<circle cx="110" cy="58" r="40" fill="#FFE3D1"/><circle cx="110" cy="58" r="30" fill="#fff"/><circle cx="110" cy="58" r="22" fill="#FFF1E8"/><circle cx="52" cy="22" r="3" fill="#F9B77E"/><circle cx="176" cy="28" r="4" fill="#F9B77E"/>' +
+            '<g transform="translate(98 46)" fill="none" stroke="#F26412" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 6 2.5 8 2.5 8h-19S5 16 5 10zM10 21a2 2 0 0 0 4 0"/></g></svg>' +
+            '<b>No Notifications</b><small>Follow the categories you care about and updates will show up here</small></div>' }
+        },
+        detail: { title: "", html: '<div class="cg-logo-hero">' + IMG("cg2-arcadia.jpg") + '</div>' +
+          '<div class="cg-sheet"><span class="cg-pill">' + S("cap") + 'Workspaces</span><h4>Arcadia space</h4>' +
+          '<small class="cg-meta">' + S("eye") + '672 views · ' + S("pin") + '5th floor, Bank of Alexandria building</small>' +
+          '<div class="cg-info"><span><i>' + S("pin") + '</i><small>Distance</small><b>922 m</b></span><span><i>' + S("clock") + '</i><small>Hours</small><b>24 hours</b></span><span><i>' + S("starF") + '</i><small>Rating</small><b>4.0 (20)</b></span></div>' +
+          '<div class="cg-acts"><span><i>' + S("phone") + '</i>Call</span><span><i>' + S("chat") + '</i>WhatsApp</span><span><i>' + S("directions") + '</i>Directions</span><span><i>' + S("star") + '</i>Add Rate</span></div>' +
+          '<div class="cg-tabs"><b>Details</b><span>Reviews</span><span>Offers</span></div>' +
+          '<div class="cg-call"><span class="x-btn">' + S("phone") + 'Call now</span><i>' + S("chat") + '</i></div></div>' } },
       "wd-shop": { name: "Shop", project: "weideliver", color: "#C8202F", snip: "wd-shop", live: "Your order is on the way, 18 min", back: "Home", glyph: "bag", folder: true,
         root: '<div class="x-row"><div class="x-search" style="flex:1">' + S("search") + '<span>Search...</span>' + S("barcode") + '</div>' + S("bell") + '</div>' +
           '<div class="x-head"><b>Categories</b><span style="color:var(--c)">See all</span></div>' +
@@ -1281,18 +1928,59 @@
         detail: { title: "On the way", html: '<div class="x-mapdraw"><svg viewBox="0 0 280 150" aria-hidden="true"><path d="M-5 40H285M-5 105H285M60-5V155M150-5V155M225-5V155" stroke="#fff" stroke-width="9"/><path class="route" d="M40 120 C 90 120, 90 45, 150 45 S 215 95, 240 30" stroke="#C8202F" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="120" r="6" fill="#1D1F23"/><circle cx="240" cy="30" r="6" fill="#C8202F"/></svg></div>' +
           '<div class="x-list"><div><i>' + S("store") + '</i><span><b>Suliit Store</b><small>Picked up 03:58 PM</small></span></div><div><i>' + S("pin") + '</i><span><b>Al Qusais, Jumeirah St</b><small>Building B 32, Flat 402</small></span><span class="wd-call">' + S("phone") + '</span></div></div>' +
           '<div class="wd-plain">' + S("cash") + 'Collect 394 AED in cash</div><span class="x-btn" style="margin-top:auto;margin-bottom:24px">Mark as delivered</span>' } },
-      wafeyyat: { name: "Wafeyyat", project: "wafeyyat", color: "#1E8FC2", snip: "wafeyyat", live: "New announcement near you", back: "Home",
+      wafeyyat: { name: "Wafeyyat", project: "wafeyyat", color: "#0E8FC6", snip: "wafeyyat", live: "New announcement near you", back: "Back",
         icon: '<img src="assets/apps/waf-logo.jpg" alt="">',
-        root: '<div class="wf-pad"><div class="wf-top"><i>' + S("menu") + '</i>' + IMG("waf-logo.jpg", "wf-logo") + '<i>' + S("bell") + '</i></div>' +
-          '<div><div class="wf-hello">Hello, El</div><div class="wf-title">Announcements and services near you</div></div>' +
-          '<div class="x-search">' + S("search") + '<span>Search</span></div><div class="wf-loc">' + S("pin") + '<span>Damietta Governorate, Egypt</span>' + S("chevD") + '</div></div>' +
-          '<div class="wf-sheet"><div class="wf-card"><span class="wf-ico">' + S("award") + '</span><span><b>Subscribe now and win $10 for in-app purchases</b><small>See the plans for families</small></span>' + S("chevR") + '</div>' +
-          '<div class="wf-ai" data-hot><div class="x-row" style="justify-content:flex-start;gap:9px"><span class="wf-ico">' + S("sparkle") + '</span><span><b style="font-size:11.5px">Ask anything, we can help you</b><small style="display:block;color:#6B7480">Last conversation: mosque fund</small></span></div><div class="wf-ai-in"><span>Find a mosque, start a report...</span>' + S("image") + '</div></div>' +
-          '<div class="x-head"><b>Browse Services</b><span style="color:var(--c)">See All</span></div><div class="wf-chips"><span><i></i>Mayors</span><span><i></i>Lawyers</span><span><i></i>Cleaning</span></div></div>' +
-          nav([["home", "Home"], ["flower", "Funeral"], ["plus", "Add Obituary", 1], ["doc", "Quotes"], ["user", "Me"]], 2),
-        detail: { title: "Assistant", html: '<div class="x-chat"><p class="me">Find a mosque for the funeral prayer near me</p><p class="bot">Here are the closest mosques in Damietta:</p></div>' +
-          '<div class="x-list"><div><i>' + S("pin") + '</i><span><b>Al Bahr Mosque</b><small>1.2 km away</small></span>' + S("chevR") + '</div><div><i>' + S("pin") + '</i><span><b>Abu al-Maati Mosque</b><small>2.4 km away</small></span>' + S("chevR") + '</div></div>' +
-          '<div class="wf-ai-in" style="margin-top:auto;margin-bottom:24px"><span>Ask a follow-up...</span>' + S("send") + '</div>' } },
+        root: function () { return '<div class="wf-pad"><div class="wf-top"><i>' + S("menu") + '</i>' + IMG("waf-logo.png", "wf-logo") + '<i>' + S("bell") + '</i></div>' +
+          '<div><div class="wf-hello">Hello, Araby</div><div class="wf-title">Announcements and services near you</div></div>' +
+          '<div class="x-search wf2-search">' + S("search") + '<span>Search</span></div>' +
+          '<div class="wf2-filters"><span>' + S("pin") + 'United Arab…' + S("chevD") + '</span><span>Religion' + S("chevD") + '</span><span>Gender' + S("chevD") + '</span></div></div>' +
+          '<div class="wf-sheet wf2-sheet"><div class="wf-card"' + wfGo("plans") + '><span class="wf-ico">' + S("award") + '</span><span><b>Subscribe now and win $10 for in-app purchases</b><small>See the plans for families</small></span>' + S("close") + '</div>' +
+          '<div class="wf-ai" data-hot><div class="x-row" style="justify-content:flex-start;gap:9px"><span class="wf-ico">' + S("sparkle") + '</span><span><b style="font-size:11.5px">Ask anything, we can help you</b><small style="display:block;color:#6B7480">Last conversation: Find mosques near …</small></span></div><div class="wf-ai-in"><span>Find a mosque, start a report, check …</span>' + S("image") + '</div></div>' +
+          '<div class="x-head"><b>Browse Services</b><span style="color:var(--c)"' + wfGo("providers") + '>See All ›</span></div><div class="wf-chips"><span><i></i>Mayors</span><span><i></i>Lawyers</span><span><i></i>Cleaning</span></div>' +
+          '<div class="x-head"><b>Featured Providers</b><span style="color:var(--c)"' + wfGo("providers") + '>View list ›</span></div>' +
+          '<div class="wf2-prov"' + wfGo("provider") + '><div class="wf2-provimg">' + WF_BLDG + '<span class="wf2-provtag">Funeral Home…</span></div>' + WF_LOGO + '<b>Coppola Funeral Servic…<i class="wf2-ver">' + S("badge") + '</i></b><small>' + S("pin") + '1 Sheikh Zayed Rd - Al Quoz In…</small></div>' +
+          '<div class="x-head"><b>Obituary Papers</b><span style="color:var(--c)">View All ›</span></div>' +
+          '<div class="wf2-obs">' + WF_OBITS.map(function (o, k) { return '<div class="wf2-ob"' + (k === 0 ? wfGo("obit") : '') + '>' + wfPaper(o[2]) + '<span><b dir="rtl">' + o[0] + '</b><small>' + o[1] + '</small></span>' + S("chevR") + '</div>'; }).join("") + '</div></div>' + wfNav(0); },
+        tabs: { funeral: function () { return wfPlaces("prayer"); }, burial: function () { return wfPlaces("burial"); } },
+        pages: {
+          obit: { title: "", html: '<div class="wf2-top"><div class="wf2-bar"><i data-back role="button" tabindex="0" aria-label="Back">' + S("chevL") + '</i><span></span><i>' + S("flag") + '</i><i>' + S("qr") + '</i></div>' + wfPaper("سلام محمد شحادة", true) +
+            '<b class="wf2-name" dir="rtl">المربية الفاضلة سلام محمد شحادة</b><small class="wf2-sub">' + S("cal") + '11/28/2026</small><small class="wf2-sub">' + S("pin") + 'Dubai · United Arab Emirates</small>' +
+            '<span class="wf2-btn"' + wfGo("memorial") + '>' + S("flower") + 'View Memorial Page</span></div>' +
+            '<div class="wf2-body"><div class="wf2-seg3"><span class="on">About</span><span>Photos</span><span>Funeral Details</span></div>' +
+            '<div class="wf2-box"><div class="wf2-pdf"><i>—❦—</i><span><b>Obituary Paper PDF</b><small>Traditional · AR</small></span></div><span class="wf2-btn wide">' + S("eye") + 'View PDF</span></div>' +
+            '<div class="wf2-box"><div class="wf2-bh"><i>' + S("idCard") + '</i><b>Personal Details</b></div><div class="wf2-kv"><span><small>Gender</small>Female</span><span><small>Religion</small>Islam</span><span><small>Memorial Id</small>5217765</span></div></div></div>' },
+          memorial: { title: "", html: '<div class="wf2-top"><div class="wf2-bar"><i data-back role="button" tabindex="0" aria-label="Back">' + S("chevL") + '</i><b>Memorial Page</b><i>' + S("qr") + '</i></div>' + wfPaper("سلام محمد شحادة", true) +
+            '<b class="wf2-name" dir="rtl">المربية الفاضلة سلام شحادة</b><small class="wf2-sub">' + S("heart") + 'Shared by Wafeyyat admin</small></div>' +
+            '<div class="wf2-body"><div class="wf2-seg3"><span class="on">Obituary</span><span>Memories</span><span>Condolences</span></div>' +
+            '<div class="wf2-doc" dir="rtl"><b>نعي</b><small>بقلوب يعتصرها الألم وبالغ الحزن</small><p>ينعى آل شحادة وأنسباؤهم وأقرباؤهم في الوطن والمهجر بمزيد من الحزن والأسى وفاة</p><small>فقيدهم الغالي الراحل/ة</small><strong>سلام محمد شحادة</strong>' +
+            '<small>تاريخ الوفاة: السبت 28 نوفمبر 2026م - 18 جمادى الثاني 1448هـ</small><p>تُقام مراسم الوداع يوم السبت 28 نوفمبر 2026 في مسجد مقبرة القصيص، ويوارى الجثمان الثرى في مقبرة القصيص.</p><i></i><b>«ستبقى ذكراه حيّة في قلوبنا»</b><small>خالص العزاء والمواساة للعائلة الكريمة، ولأهله وذويه ومحبيه الصبر والسلوان.</small></div>' +
+            '<div class="wf2-foot"><span class="wf2-btn wide">View PDF</span></div></div>' },
+          providers: { title: "", html: '<div class="wf2-hbar"><i data-back role="button" tabindex="0" aria-label="Back">' + S("backA") + '</i><b>Service Providers</b></div>' +
+            '<div class="wf2-body"><div class="wf2-pills"><span class="on">All Providers</span><span>Mayors</span><span>Lawyers</span></div>' +
+            '<div class="wf2-pcard"><div class="wf2-pimg">' + WF_BLDG + '<span class="wf2-ptag">FUNERAL HOMES &amp; DIRECTORS</span></div><div class="wf2-pin">' + WF_LOGO + '<span><b>Coppola Funeral Services C<i class="wf2-ver">' + S("badge") + '</i></b><small><em>★</em> <strong>0.0</strong> (0 verified reviews)</small></span></div>' +
+            '<p>Our company was established in Italy in 1920 and has since been managed by the Coppola F…</p><small class="wf2-addr">' + S("pin") + '1 Sheikh Zayed Rd - Al Quoz Ind.first - Al Quoz - Dub…</small><span class="wf2-vd"' + wfGo("provider") + '>View Details ›</span></div></div>' },
+          provider: { title: "", html: '<div class="wf2-phero">' + WF_BLDG + '<i class="wf2-pback" data-back role="button" tabindex="0" aria-label="Back">' + S("backA") + '</i></div>' +
+            '<div class="wf2-body wf2-pbody">' + WF_LOGO + '<b class="wf2-pname">Coppola Funeral Services C<i class="wf2-ver">' + S("badge") + '</i></b>' +
+            '<span class="wf2-chip">' + S("award") + 'Funeral Homes &amp; Directors</span><span class="wf2-chip grey">' + S("cal") + 'Joined October 2026</span>' +
+            '<small class="wf2-addr">' + S("pin") + '1 Sheikh Zayed Rd - Al Quoz Ind.first - Al Quoz - Dubai - United Arab Emirates</small>' +
+            '<div class="wf2-stats"><span><b><em>★</em> –</b>Rating</span><span><b>0</b>Reviews</span><span><b>1</b>Services</span></div>' +
+            '<div class="wf2-seg3"><span class="on">Services</span><span>About</span><span>Reviews</span></div>' +
+            '<div class="wf2-pfoot"><span class="wf2-dir">' + S("directions") + 'Directions</span><span class="wf2-btn">' + S("phone") + 'Call</span></div></div>' },
+          plans: { title: "", html: '<div class="wf2-hbar"><i data-back role="button" tabindex="0" aria-label="Back">' + S("backA") + '</i><b>Subscription Plans</b></div>' +
+            '<div class="wf2-body"><div class="wf2-seg2"><span class="on">Monthly</span><span>Yearly</span></div>' +
+            '<div class="wf2-plan"><div class="x-row"><span class="wf2-ribbon">Premium Plan</span><b>$20.00 <em>Monthly</em></b><i></i></div><b class="wf2-fh">Features :</b>' +
+            ["Can get unlimited numbers of order per month", "View Statistics for 36 months period", "Share Grave Location", "Access Wallet", "Access Gift Cards", "Allow Users To Add Images And Videos"].map(function (f) { return '<span>' + S("checkG") + f + '</span>'; }).join("") + '</div>' +
+            '<span class="wf2-sub-btn">Subscribe</span></div>' },
+          chat: { title: "", html: '<div class="wf2-aibar"><i>' + S("menu") + '</i><i>' + S("newChat") + '</i><span></span><i data-back role="button" tabindex="0" aria-label="Close">' + S("close") + '</i></div>' +
+            '<div class="wf2-chat"><p class="wf2-me">How do I report a deceased?</p><small class="wf2-done">' + S("sparkle") + 'Done · 1 step · 2.3s' + S("chevD") + '</small><p>Please choose one of the options above.</p>' +
+            '<span class="wf2-opt">Start the creation wizard</span><span class="wf2-opt">Describe the details here in chat</span><span class="wf2-opt">Upload funeral notice paper</span></div>' +
+            '<div class="wf2-ask wf2-ask-bot">' + S("image") + '<span>Write your question</span><i>' + S("arrowUp") + '</i></div>' }
+        },
+        detail: { title: "", html: '<div class="wf2-aibar"><i>' + S("menu") + '</i><span></span><i data-back role="button" tabindex="0" aria-label="Close">' + S("close") + '</i></div>' +
+          IMG("waf-logo.png", "wf2-ailogo") + '<b class="wf2-aih">How can I help today?</b>' +
+          '<div class="wf2-ask"><span>Write your question</span><div class="x-row">' + S("image") + '<i>' + S("arrowUp") + '</i></div></div><small class="wf2-try">Try asking</small>' +
+          '<div class="wf2-sugg"><span' + wfGo("chat") + '><i>' + S("people") + '</i>How do I report a deceased?' + S("arrowUR") + '</span><span><i>' + S("money") + '</i>Status of my quotations' + S("arrowUR") + '</span>' +
+          '<span><i>' + S("mosque") + '</i>Find mosques near me' + S("arrowUR") + '</span><span><i>' + S("bulb") + '</i>Help me request a provider' + S("arrowUR") + '</span></div>' } },
       reserva: { name: "Reserva", project: "reserva", color: "#E8457C", snip: "reserva", live: "Voucher SAVE20 applied", back: "Reserva", glyph: "bag", legacy: true }
     };
     var HOME_ORDER = ["sakan", "zaheb", "city-guide", "folder", "wafeyyat", "reserva"];
@@ -1300,7 +1988,7 @@
     var BADGE = { sakan: "100K+ downloads" };
     function appIcon(pid, cls) {
       var a = PHONE[pid];
-      if (pid === "wafeyyat") return '<span class="ico ico-img ' + (cls || "") + '" aria-hidden="true">' + a.icon + '</span>';
+      if (pid === "wafeyyat" || pid === "city-guide") return '<span class="ico ico-img ' + (cls || "") + '" aria-hidden="true">' + a.icon + '</span>';
       return '<span class="ico ' + (cls || "") + '" style="--c:' + a.color + '" aria-hidden="true">' + (a.icon || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + P[a.glyph] + '</svg>') + '</span>';
     }
     var PROJECT_ICON = { sakan: "sakan", zaheb: "zaheb", "city-guide": "city-guide", weideliver: "wd-driver", wafeyyat: "wafeyyat", reserva: "reserva" };
@@ -1520,11 +2208,50 @@
         return '<div class="scr page-detail d-reserva is-active" style="--c:' + a.color + '"><div class="navbar"><button class="nav-back" type="button" data-back>' + NAVBACK + '<span>' + a.back + '</span></button><span class="nav-title">' + LEGACY_DETAIL.title + '</span></div>' + LEGACY_DETAIL.html + '</div>';
       }
       var cls = "x x-" + (id.indexOf("wd-") === 0 ? "wd x-" + id : id), dir = a.rtl ? ' dir="rtl"' : '';
-      if (!detail) return '<div class="scr page-root ' + cls + ' is-active"' + dir + ' style="--c:' + a.color + '">' + a.root + '</div>';
-      var bar = '<div class="navbar' + (a.detail.map ? ' zh-nav' : '') + '"><button class="nav-back" type="button" data-back>' + NAVBACK + '<span>' + a.back + '</span></button><span class="nav-title">' + a.detail.title + '</span></div>';
-      return '<div class="scr page-detail x-d ' + cls + ' is-active"' + dir + ' style="--c:' + a.color + '">' + bar + a.detail.html + '</div>';
+      if (!detail) return '<div class="scr page-root ' + cls + ' is-active"' + dir + ' style="--c:' + a.color + '">' + (typeof a.root === "function" ? a.root() : a.root) + '</div>';
+      var pd = (a.pages && a.pages[detail]) || a.detail, pcls = pd === a.detail ? "" : " pg-" + detail;
+      var bar = '<div class="navbar' + (pd.map ? ' zh-nav' : '') + '"><button class="nav-back" type="button" data-back>' + NAVBACK + '<span>' + a.back + '</span></button><span class="nav-title">' + pd.title + '</span></div>';
+      return '<div class="scr page-detail x-d ' + cls + pcls + ' is-active"' + dir + ' style="--c:' + a.color + '">' + bar + pd.html + '</div>';
     }
 
+    function markHot(rootPg, a, id) {
+      var hot = a.legacy ? $$(".prod", rootPg)[1] : $("[data-hot]", rootPg);
+      if (hot) { hot.classList.add("tap"); hot.setAttribute("role", "button"); hot.setAttribute("tabindex", "0"); hot.setAttribute("aria-label", "Open " + (a.legacy ? LEGACY_DETAIL.title : (a.detail.title || "details"))); hot.dataset.go = id; }
+    }
+    /* Bottom-bar tabs inside an app (City Guide: Home / Map) */
+    function switchTab(name) {
+      var a = PHONE[openId];
+      if (busy || depth !== 1 || !a || !a.tabs) return;
+      var html = name === "home" ? a.root : a.tabs[name];
+      if (!html) return;
+      appSheet(null);
+      if (a.onTab) a.onTab(name);
+      if (typeof html === "function") html = html();
+      var pg = $(".page-root", layer);
+      pg.innerHTML = html; pg.scrollTop = 0;
+      pg.classList.toggle("tab-" + name, name !== "home");
+      Object.keys(a.tabs).forEach(function (t) { if (t !== name) pg.classList.remove("tab-" + t); });
+      if (name === "home") markHot(pg, a, openId);
+      if (!reduce) pg.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+    }
+    /* Third-level screens: replace the open inner page in place (Back still returns to the app's root) */
+    function swapDetail(page) {
+      if (busy || !openId) return;
+      if (depth === 1) { pushDetail(openId, { page: page }); return; }
+      var old = $(".page-detail", layer); if (!old) return;
+      var tmp = document.createElement("div"); tmp.innerHTML = pageHTML(openId, page);
+      var pg = tmp.firstElementChild; old.replaceWith(pg);
+      if (!reduce) pg.animate([{ opacity: 0, transform: "translateX(24px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
+    }
+    /* Bottom sheets inside an app (City Guide: Sign in first, Settings). null closes. */
+    function appSheet(name) {
+      var old = $(".app-sheet", layer); if (old) old.remove();
+      var a = PHONE[openId];
+      if (!name || !a || !a.sheets || !a.sheets[name] || depth !== 1) return;
+      layer.insertAdjacentHTML("beforeend", '<div class="app-sheet x-' + openId + '" style="--c:' + a.color + '"><div class="app-sheet-bg" data-sheetclose></div><div class="app-sheet-card"><i class="app-sheet-grab"></i>' + a.sheets[name] + '</div></div>');
+      var ov = $(".app-sheet", layer);
+      if (!reduce) { ov.firstChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 }); ov.lastChild.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 380, easing: SPRING }); }
+    }
     function launch(id, from, opt) {
       opt = opt || {};
       if (busy || !PHONE[id]) return;
@@ -1533,11 +2260,11 @@
       var a = PHONE[id]; busy = true; openId = id; depth = 1;
       var wasFolder = folderOv.classList.contains("is-open"); folderOv.classList.remove("is-open");
       phone.style.setProperty("--app", a.color); $("#stage").style.setProperty("--app", a.color);
+      document.documentElement.style.setProperty("--accent", a.color); document.documentElement.classList.add("app-open");
       layer.innerHTML = pageHTML(id, false);
       layer.setAttribute("aria-label", a.name + " app preview");
       var rootPg = $(".page-root", layer);
-      var hot = a.legacy ? $$(".prod", rootPg)[1] : $("[data-hot]", rootPg);
-      if (hot) { hot.classList.add("tap"); hot.setAttribute("role", "button"); hot.setAttribute("tabindex", "0"); hot.setAttribute("aria-label", "Open " + (a.legacy ? LEGACY_DETAIL.title : a.detail.title)); hot.dataset.go = id; }
+      markHot(rootPg, a, id);
       var o = iconOrigin(id); layer._o = o;
       stopAnims();
       layer.style.transformOrigin = o.x + "px " + o.y + "px";
@@ -1567,6 +2294,7 @@
       setTimeout(function () {
         layer.innerHTML = ""; phone.classList.remove("is-app"); phone.dataset.sb = "light";
         phone.style.setProperty("--app", "#0A84FF"); $("#stage").style.setProperty("--app", "#0A84FF");
+        document.documentElement.style.removeProperty("--accent"); document.documentElement.classList.remove("app-open");
         openId = null; busy = false; depth = 0;
         if (!done) { setRow(null); showNow(null); setNote(); typeSnippet("home", true); }
         else done();
@@ -1579,7 +2307,8 @@
       if (busy || depth !== 1 || openId !== id) return;
       var rootPg = $(".page-root", layer);
       busy = true; depth = 2;
-      layer.insertAdjacentHTML("beforeend", pageHTML(id, true));
+      appSheet(null);
+      layer.insertAdjacentHTML("beforeend", pageHTML(id, opt.page || true));
       var pg = $(".page-detail", layer), sg = pg.dir === "rtl" ? -1 : 1, d = reduce ? 0 : 440;
       pg.animate([{ transform: "translateX(" + (sg * 100) + "%)" }, { transform: "none" }], { duration: d, easing: SPRING, fill: "both" });
       rootPg.animate([{ transform: "none", filter: "brightness(1)" }, { transform: "translateX(" + (sg * -28) + "%)", filter: "brightness(.6)" }], { duration: d, easing: SPRING, fill: "both" });
@@ -1629,11 +2358,20 @@
 
     layer.addEventListener("click", function (e) {
       if (e.target.closest("[data-back]")) { uiBack(); return; }
-      var go = e.target.closest("[data-go]"); if (go) pushDetail(go.dataset.go, { focus: e.detail === 0 });
+      if (e.target.closest("[data-sheetclose]")) { appSheet(null); return; }
+      var sw = e.target.closest("[data-swap]"); if (sw) { swapDetail(sw.dataset.swap); return; }
+      var sh = e.target.closest("[data-sheet]"); if (sh) { appSheet(sh.dataset.sheet); return; }
+      var tb = e.target.closest("[data-tab]"); if (tb) { switchTab(tb.dataset.tab); return; }
+      var go = e.target.closest("[data-go]"); if (go) pushDetail(go.dataset.go, { focus: e.detail === 0, page: go.dataset.page });
     });
     layer.addEventListener("keydown", function (e) {
-      var go = e.target.closest && e.target.closest("[data-go]");
-      if (go && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pushDetail(go.dataset.go, { focus: true }); }
+      if (!(e.key === "Enter" || e.key === " ") || !e.target.closest) return;
+      if (e.target.closest("[data-sheetclose]")) { e.preventDefault(); appSheet(null); return; }
+      var swk = e.target.closest("[data-swap]"); if (swk) { e.preventDefault(); swapDetail(swk.dataset.swap); return; }
+      var sh = e.target.closest("[data-sheet]"); if (sh) { e.preventDefault(); appSheet(sh.dataset.sheet); return; }
+      var tb = e.target.closest("[data-tab]"); if (tb) { e.preventDefault(); switchTab(tb.dataset.tab); return; }
+      var go = e.target.closest("[data-go]");
+      if (go) { e.preventDefault(); pushDetail(go.dataset.go, { focus: true, page: go.dataset.page }); }
     });
     ctlBack.addEventListener("click", function () { uiBack(); });
     ctlHome.addEventListener("click", function () { uiHome(); });
@@ -1773,6 +2511,7 @@
         '<div><h3>' + j.company + (j.end ? "" : '<span class="now-pill">Current</span>') + '</h3><p class="job-role">' + j.role + '</p><ul>' +
         j.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul><div class="tags">' +
         j.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("") + '</div>' +
+        (j.apps ? '<p class="job-apps">Built here:' + j.apps.map(function (id) { return '<button type="button" data-open="' + id + '"><i style="--c:' + PHONE[id].color + '"></i>' + PHONE[id].name + '</button>'; }).join("") + '</p>' : '') +
         (j.points.length > 3 ? '<button class="more-btn" type="button" aria-expanded="false">Show all ' + j.points.length + '</button>' : '') + '</div></article>';
     }).join("");
 
@@ -1782,6 +2521,28 @@
       job.classList.toggle("is-expanded", on); b.setAttribute("aria-expanded", on);
       b.textContent = on ? "Show less" : "Show all " + $$("li", job).length;
     });
+
+    /* Experiment: the phone follows the Experience timeline (desktop), and "Built here" opens an app */
+    (function () {
+      var lastTouch = 0, wide = matchMedia("(min-width: 961px)"), jobs = $$("#xp .job");
+      $("#stage").addEventListener("pointerdown", function () { lastTouch = Date.now(); });
+      $("#xp").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-open]"); if (!b) return;
+        lastTouch = Date.now();
+        if (openId !== b.dataset.open) launch(b.dataset.open, "list", { hist: "none" });
+        if (!wide.matches) $("#stage").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      });
+      if (!("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(function (en) {
+        en.forEach(function (x) {
+          if (!x.isIntersecting || !wide.matches || Date.now() - lastTouch < 6000 || busy || depth === 2) return;
+          var j = JOBS[jobs.indexOf(x.target)]; if (!j) return;
+          if (j.apps) { if (j.apps.indexOf(openId) < 0) launch(j.apps[0], "scroll", { hist: "none" }); }
+          else if (openId) closeApp();
+        });
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      jobs.forEach(function (n) { io.observe(n); });
+    })();
 
     /* Skills */
     $("#skill-grid").innerHTML = STACK.map(function (g) {
